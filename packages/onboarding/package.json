@@ -1,0 +1,17 @@
+{
+  "name": "@ai-knowledge-os/onboarding",
+  "version": "0.1.0",
+  "description": "四问引导与画像：四问 → 画像 + 目标图谱 + 采集计划 + 成长路线",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@ai-knowledge-os/core": "0.1.0",
+    "zod": "^3.23.8"
+  }
+}

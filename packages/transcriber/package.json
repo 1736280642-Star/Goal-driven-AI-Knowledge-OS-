@@ -1,0 +1,17 @@
+{
+  "name": "@ai-knowledge-os/transcriber",
+  "version": "0.1.0",
+  "description": "视频转录：视频 → 文字稿（带时间戳）。本地 Whisper / 云端 ASR 可插拔后端",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "runtime"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@ai-knowledge-os/core": "0.1.0"
+  }
+}

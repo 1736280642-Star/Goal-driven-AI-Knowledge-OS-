@@ -1,0 +1,17 @@
+{
+  "name": "@ai-knowledge-os/injector",
+  "version": "0.1.0",
+  "description": "记忆检索与注入：混合检索（向量 0.6 + BM25 0.4）+ 图谱邻居 + 画像 + 偏好",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@ai-knowledge-os/core": "0.1.0",
+    "@ai-knowledge-os/preference": "0.1.0"
+  }
+}

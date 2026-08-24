@@ -1,0 +1,10 @@
+# AI Knowledge OS Host 插件；密钥只写引用名，真实值由 DSH credentials 管理。
+- insert:
+    - id: ai-knowledge-os
+      name: 'dsh-ai-knowledge-os-plugin'
+      config:
+        dashboardPath: '/knowledge-os'
+        injectMemory: true
+        checkIntervalMs: 60000
+        llmApiKeyRef: 'DSH_AI_OS_LLM_API_KEY'
+        embeddingApiKeyRef: 'DSH_AI_OS_EMBEDDING_API_KEY'

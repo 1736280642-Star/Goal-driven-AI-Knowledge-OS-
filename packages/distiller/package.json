@@ -1,0 +1,16 @@
+{
+  "name": "@ai-knowledge-os/distiller",
+  "version": "0.1.0",
+  "description": "知识蒸馏：L0→L1 原子事实（证据门控）→ L2 场景 → L3 画像",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@ai-knowledge-os/core": "0.1.0"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@ai-knowledge-os/proactive",
+  "version": "0.1.0",
+  "description": "主动服务引擎：今日摘要 / 目标热点 / 素材+大纲 / SOP 提醒 / 知识缺口",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@ai-knowledge-os/core": "0.1.0",
+    "@ai-knowledge-os/preference": "0.1.0",
+    "@ai-knowledge-os/injector": "0.1.0",
+    "@ai-knowledge-os/creator": "0.1.0"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@ai-knowledge-os/collector",
+  "version": "0.1.0",
+  "description": "主动采集引擎：读采集计划 → 关注源/话题监控/手动收藏 → 清洗/去重/相关度 → 存 L0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@ai-knowledge-os/core": "0.1.0",
+    "@mozilla/readability": "^0.6.0",
+    "fast-xml-parser": "^5.11.0",
+    "jsdom": "^30.0.1"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^30.0.0"
+  }
+}

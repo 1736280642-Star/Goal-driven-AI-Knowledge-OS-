@@ -1,0 +1,16 @@
+{
+  "name": "@ai-knowledge-os/feedback",
+  "version": "0.1.0",
+  "description": "反馈闭环：赞/踩/编辑反哺采集、蒸馏、检索权重、画像、偏好（仅本用户）",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@ai-knowledge-os/core": "0.1.0"
+  }
+}

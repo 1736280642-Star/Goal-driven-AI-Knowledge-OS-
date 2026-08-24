@@ -1,0 +1,41 @@
+{
+  "name": "dsh-ai-knowledge-os-plugin",
+  "version": "0.1.0",
+  "description": "KariMind Host integration for DeepSeek Harness",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dependencies": {
+    "@ai-knowledge-os/api": "0.1.0",
+    "@ai-knowledge-os/distiller": "0.1.0",
+    "@ai-knowledge-os/injector": "0.1.0",
+    "@ai-knowledge-os/kernel": "0.1.0",
+    "@ai-knowledge-os/mcp": "0.1.0",
+    "@ai-knowledge-os/transcriber": "0.1.0",
+    "@deepseek-ai/dsh-credentials": "^0.1.1-rc.2",
+    "@deepseek-ai/dsh-llm": "^0.1.1-rc.2",
+    "@deepseek-ai/dsh-settings": "^0.1.1-rc.2",
+    "@deepseek-ai/dsh-tools": "^0.1.1-rc.2",
+    "@deepseek-ai/schemastery": "^3.18.1"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1"
+  },
+  "engines": {
+    "node": ">=22.16.0"
+  }
+}

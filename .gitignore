@@ -1,0 +1,44 @@
+# 依赖与构建产物
+node_modules/
+.npm-cache/
+.pnpm-store/
+.tools/
+.npmrc
+dist/
+build/
+coverage/
+.data/
+tmp/
+temp/
+*.tsbuildinfo
+*.db
+*.db-shm
+*.db-wal
+
+# 本地运行时数据（用户个人数据，绝不入库）
+.dsh-ai-os/
+~/.dsh-ai-os/
+
+# 本机 DSH 外观插件，不属于 KariMind 展示仓库
+/plugins/dsh-cinematic-bg/
+
+# 日志
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# 环境与密钥
+.env
+.env.*
+!.env.example
+
+# 编辑器/系统
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/

@@ -1,0 +1,48 @@
+{
+  "name": "karimind",
+  "version": "0.1.0",
+  "private": true,
+  "description": "KariMind — a goal-driven personal AI knowledge operating system",
+  "license": "MIT",
+  "author": "Kari",
+  "keywords": [
+    "ai-agent",
+    "knowledge-management",
+    "knowledge-graph",
+    "rag",
+    "mcp",
+    "deepseek-harness"
+  ],
+  "workspaces": [
+    "packages/*",
+    "plugins/dsh-ai-knowledge-os"
+  ],
+  "scripts": {
+    "build": "npm run build -w @ai-knowledge-os/core && npm run build -w @ai-knowledge-os/preference && npm run build -w @ai-knowledge-os/onboarding && npm run build -w @ai-knowledge-os/transcriber && npm run build -w @ai-knowledge-os/collector && npm run build -w @ai-knowledge-os/distiller && npm run build -w @ai-knowledge-os/graph && npm run build -w @ai-knowledge-os/synthesizer && npm run build -w @ai-knowledge-os/injector && npm run build -w @ai-knowledge-os/creator && npm run build -w @ai-knowledge-os/proactive && npm run build -w @ai-knowledge-os/feedback && npm run build -w @ai-knowledge-os/kernel && npm run build -w @ai-knowledge-os/api && npm run build -w @ai-knowledge-os/mcp && npm run build -w @ai-knowledge-os/cloud",
+    "typecheck": "npm run build && npm run typecheck:ui && node --check plugins/dsh-ai-knowledge-os/src/index.js",
+    "check": "npm run typecheck && npm run build:ui && npm run verify && npm run eval:retrieval && npm run eval:scenarios",
+    "verify": "npm run verify:phase0 && npm run verify:phase1 && npm run verify:phase2 && npm run verify:phase3 && npm run verify:phase4 && npm run verify:real",
+    "verify:phase0": "node scripts/verify-phase0.cjs",
+    "verify:phase1": "node scripts/verify-phase1.cjs",
+    "verify:phase2": "node scripts/verify-phase2.cjs",
+    "verify:phase3": "node scripts/verify-phase3.cjs",
+    "verify:phase4": "node scripts/verify-phase4.cjs",
+    "verify:real": "node scripts/verify-real-chain.cjs",
+    "verify:cloud": "node scripts/verify-cloud.cjs",
+    "eval:retrieval": "node eval/retrieval.cjs",
+    "eval:scenarios": "node eval/scenarios.cjs",
+    "dev:ui": "npm run dev -w @ai-knowledge-os/ui",
+    "build:ui": "npm run build -w @ai-knowledge-os/ui",
+    "typecheck:ui": "npm run typecheck -w @ai-knowledge-os/ui",
+    "sync:x": "node scripts/sync-x-bookmarks.cjs",
+    "serve": "node packages/api/dist/main.js",
+    "serve:mcp": "node packages/mcp/dist/main.js"
+  },
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.6.3"
+  }
+}

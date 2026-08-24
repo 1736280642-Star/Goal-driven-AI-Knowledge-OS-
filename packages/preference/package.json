@@ -1,0 +1,17 @@
+{
+  "name": "@ai-knowledge-os/preference",
+  "version": "0.1.0",
+  "description": "偏好记忆：显式偏好 schema + 默认兜底 + set/get/reset 服务",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@ai-knowledge-os/core": "0.1.0",
+    "zod": "^3.23.8"
+  }
+}

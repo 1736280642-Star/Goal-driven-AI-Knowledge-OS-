@@ -1,0 +1,16 @@
+{
+  "name": "@ai-knowledge-os/graph",
+  "version": "0.1.0",
+  "description": "双图谱：实体抽取 + 关系推理 + 跨源合并 + 点查 + append-only 日志",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@ai-knowledge-os/core": "0.1.0"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "@ai-knowledge-os/kernel",
+  "version": "0.1.0",
+  "description": "内核：12 个后端包 + SQLite 的统一入口（createKernel），供 Web/API/MCP/Skill 四个面共享",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@ai-knowledge-os/core": "0.1.0",
+    "@ai-knowledge-os/onboarding": "0.1.0",
+    "@ai-knowledge-os/collector": "0.1.0",
+    "@ai-knowledge-os/distiller": "0.1.0",
+    "@ai-knowledge-os/graph": "0.1.0",
+    "@ai-knowledge-os/synthesizer": "0.1.0",
+    "@ai-knowledge-os/preference": "0.1.0",
+    "@ai-knowledge-os/injector": "0.1.0",
+    "@ai-knowledge-os/creator": "0.1.0",
+    "@ai-knowledge-os/proactive": "0.1.0",
+    "@ai-knowledge-os/feedback": "0.1.0"
+  }
+}

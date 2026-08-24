@@ -1,0 +1,15 @@
+{
+  "name": "@ai-knowledge-os/api",
+  "version": "0.1.0",
+  "description": "JSON API 服务：薄适配器，用内核暴露驾驶舱数据接口",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@ai-knowledge-os/core": "0.1.0",
+    "@ai-knowledge-os/kernel": "0.1.0"
+  }
+}

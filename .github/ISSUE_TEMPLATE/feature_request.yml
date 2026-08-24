@@ -1,0 +1,29 @@
+name: Feature request
+description: 提议一个围绕真实用户问题的改进
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 要解决的问题
+      description: 谁在什么场景下被什么问题阻塞？
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 期望结果
+      description: 完成后用户可以做到什么？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 最小可行方案
+      description: 如有想法，请说明最简单的实现路径和替代方案。
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收标准
+      description: 如何判断它确实解决了问题？

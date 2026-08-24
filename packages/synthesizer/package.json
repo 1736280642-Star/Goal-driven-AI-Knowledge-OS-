@@ -1,0 +1,16 @@
+{
+  "name": "@ai-knowledge-os/synthesizer",
+  "version": "0.1.0",
+  "description": "资产合成器：同主题多来源 → 方法论/SOP/工作流（每步挂 source、版本化）",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@ai-knowledge-os/core": "0.1.0"
+  }
+}

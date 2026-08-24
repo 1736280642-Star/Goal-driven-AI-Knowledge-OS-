@@ -1,0 +1,30 @@
+{
+  "corpus": [
+    { "id": "d1", "content": "大模型参数规模持续增长" },
+    { "id": "d2", "content": "大模型推理成本不断下降" },
+    { "id": "d3", "content": "大模型训练需要海量算力" },
+    { "id": "d4", "content": "大模型上下文窗口越来越长" },
+    { "id": "d5", "content": "大模型对齐技术持续演进" },
+    { "id": "a1", "content": "Agent 自主规划任务步骤" },
+    { "id": "a2", "content": "Agent 调用工具完成操作" },
+    { "id": "a3", "content": "Agent 多轮反思改进结果" },
+    { "id": "a4", "content": "Agent 与人类协作工作" },
+    { "id": "a5", "content": "Agent 记忆跨会话保持" },
+    { "id": "r1", "content": "RAG 检索增强生成" },
+    { "id": "r2", "content": "RAG 需要向量数据库" },
+    { "id": "r3", "content": "RAG 混合检索提升召回" },
+    { "id": "r4", "content": "RAG 评估要看召回率" },
+    { "id": "r5", "content": "RAG 分块策略影响效果" },
+    { "id": "m1", "content": "多模态图文理解" },
+    { "id": "m2", "content": "多模态视频生成" },
+    { "id": "m3", "content": "多模态语音交互" },
+    { "id": "m4", "content": "多模态模型统一表示" },
+    { "id": "m5", "content": "多模态落地场景丰富" }
+  ],
+  "queries": [
+    { "q": "大模型的最新进展", "relevant": ["d1", "d2", "d3", "d4", "d5"] },
+    { "q": "Agent 如何自主工作", "relevant": ["a1", "a2", "a3", "a4", "a5"] },
+    { "q": "RAG 检索怎么优化", "relevant": ["r1", "r2", "r3", "r4", "r5"] },
+    { "q": "多模态有哪些能力", "relevant": ["m1", "m2", "m3", "m4", "m5"] }
+  ]
+}
