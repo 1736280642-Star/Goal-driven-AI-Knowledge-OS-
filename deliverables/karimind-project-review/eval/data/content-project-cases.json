@@ -1,0 +1,94 @@
+{
+  "dataset_version": "content-project-cases-v1",
+  "data_boundary": "构造的离线契约用例，不是真实用户日志；事实文本仅用于验证代码行为。",
+  "cases": [
+    {
+      "case_id": "CP-001", "category": "research", "description": "双来源和创作者判断齐全",
+      "project": { "signal": "解释 Agent 产品为何不只是聊天框", "title": "Agent 产品不只是聊天框", "topicKey": "agent product", "platform": "wechat", "audience": "AI 产品新人", "format": "article", "coreJudgment": "产品应持续推进任务。", "evidence": [{ "text": "用户需要连续推进。", "sourceIds": ["s-01"] }, { "text": "单一下一步降低切换成本。", "sourceIds": ["s-02"] }] },
+      "expected": { "status": "ready_to_create", "nextAction": "edit_outline", "traceability": 1, "missingChecklist": ["production_assets"] }
+    },
+    {
+      "case_id": "CP-002", "category": "research", "description": "缺少创作者判断",
+      "project": { "signal": "解释 RAG 与 Agent 的差别", "platform": "wechat", "audience": "AI 新人", "evidence": [{ "text": "RAG 提供检索上下文。", "sourceIds": ["s-03"] }, { "text": "Agent 可调用工具推进任务。", "sourceIds": ["s-04"] }] },
+      "expected": { "status": "researching", "nextAction": "add_judgment", "traceability": 1, "missingChecklist": ["core_judgment", "production_assets"] }
+    },
+    {
+      "case_id": "CP-003", "category": "research", "description": "没有可核验材料",
+      "project": { "signal": "某模型能力大幅提升", "platform": "wechat", "audience": "AI 爱好者", "coreJudgment": "先验证再写。", "evidence": [] },
+      "expected": { "status": "researching", "nextAction": "add_evidence", "traceability": 1, "missingChecklist": ["claim_sources", "independent_source", "production_assets"] }
+    },
+    {
+      "case_id": "CP-004", "category": "evidence", "description": "只有单一来源",
+      "project": { "signal": "厂商发布新功能", "platform": "xiaohongshu", "audience": "AI 工具用户", "coreJudgment": "当前只能作为厂商口径介绍。", "evidence": [{ "text": "厂商宣布上线新功能。", "sourceIds": ["vendor-01"] }] },
+      "expected": { "status": "researching", "nextAction": "add_evidence", "traceability": 1, "missingChecklist": ["independent_source", "production_assets"] }
+    },
+    {
+      "case_id": "CP-005", "category": "evidence", "description": "来源存在冲突",
+      "project": { "signal": "模型榜单第一", "platform": "bilibili", "audience": "AI 开发者", "coreJudgment": "榜单结论需要解释测试条件。", "evidence": [{ "text": "榜单 A 显示排名第一。", "sourceIds": ["bench-a"], "status": "conflicting" }, { "text": "榜单 B 显示排名第三。", "sourceIds": ["bench-b"], "status": "conflicting" }], "conflicts": ["两个榜单的任务集合和排名不同"] },
+      "expected": { "status": "researching", "nextAction": "review_conflict", "traceability": 1, "conflictSurfaced": true, "missingChecklist": ["production_assets"] }
+    },
+    {
+      "case_id": "CP-006", "category": "evidence", "description": "未支持断言不能进入创作",
+      "project": { "signal": "未经证实的模型传闻", "platform": "wechat", "audience": "AI 从业者", "coreJudgment": "传闻不能写成事实。", "evidence": [{ "text": "模型将在本周发布。", "sourceIds": [], "status": "needs_evidence" }, { "text": "官方尚未公告。", "sourceIds": ["official-status"] }] },
+      "expected": { "status": "researching", "nextAction": "add_evidence", "traceability": 0.5, "missingChecklist": ["claim_sources", "independent_source", "production_assets"] }
+    },
+    {
+      "case_id": "CP-007", "category": "readiness", "description": "缺少发布平台",
+      "project": { "signal": "整理 AI 编程工具体验", "audience": "独立开发者", "coreJudgment": "工具价值要按任务完成度比较。", "evidence": [{ "text": "工具 A 支持项目级索引。", "sourceIds": ["tool-a"] }, { "text": "工具 B 支持后台任务。", "sourceIds": ["tool-b"] }] },
+      "expected": { "status": "researching", "nextAction": "set_brief", "traceability": 1, "missingChecklist": ["audience_platform", "production_assets"] }
+    },
+    {
+      "case_id": "CP-008", "category": "readiness", "description": "缺少目标受众",
+      "project": { "signal": "复盘 AI 搜索产品", "platform": "wechat", "coreJudgment": "搜索产品要比较证据透明度。", "evidence": [{ "text": "产品 A 提供行级引用。", "sourceIds": ["search-a"] }, { "text": "产品 B 提供来源列表。", "sourceIds": ["search-b"] }] },
+      "expected": { "status": "researching", "nextAction": "set_brief", "traceability": 1, "missingChecklist": ["audience_platform", "production_assets"] }
+    },
+    {
+      "case_id": "CP-009", "category": "production", "description": "进入制作但素材未齐",
+      "project": { "signal": "演示一个 Agent 工作流", "platform": "bilibili", "audience": "AI 产品经理", "format": "video", "coreJudgment": "演示应覆盖失败恢复。", "evidence": [{ "text": "流程包含失败重试。", "sourceIds": ["demo-01"] }, { "text": "流程保留运行日志。", "sourceIds": ["demo-02"] }] },
+      "afterCreate": { "status": "producing" },
+      "expected": { "status": "producing", "nextAction": "prepare_assets", "traceability": 1, "missingChecklist": ["production_assets"] }
+    },
+    {
+      "case_id": "CP-010", "category": "production", "description": "制作素材齐全可导出",
+      "project": { "signal": "制作 Agent 工作流视频", "platform": "bilibili", "audience": "AI 产品经理", "format": "video", "coreJudgment": "演示应覆盖失败恢复。", "evidence": [{ "text": "流程包含失败重试。", "sourceIds": ["demo-03"] }, { "text": "流程保留运行日志。", "sourceIds": ["demo-04"] }] },
+      "afterCreate": { "status": "producing", "completeAssets": true },
+      "expected": { "status": "producing", "nextAction": "publish", "traceability": 1, "missingChecklist": [] }
+    },
+    {
+      "case_id": "CP-011", "category": "queue", "description": "第二个信号进入后台队列",
+      "project": { "signal": "当前创作项目", "platform": "wechat", "audience": "AI 新人", "coreJudgment": "先推进当前项目。", "evidence": [{ "text": "证据一。", "sourceIds": ["q-01"] }, { "text": "证据二。", "sourceIds": ["q-02"] }] },
+      "secondProject": { "signal": "下一个收藏", "platform": "wechat", "audience": "AI 新人", "coreJudgment": "稍后研究。", "evidence": [{ "text": "材料一。", "sourceIds": ["q-03"] }, { "text": "材料二。", "sourceIds": ["q-04"] }] },
+      "expected": { "status": "ready_to_create", "nextAction": "edit_outline", "secondStatus": "captured", "activeCount": 1, "traceability": 1, "missingChecklist": ["production_assets"] }
+    },
+    {
+      "case_id": "CP-012", "category": "outline", "description": "观点和证据在大纲中分层",
+      "project": { "signal": "AI 产品评测方法", "platform": "wechat", "audience": "AI 产品新人", "coreJudgment": "评测要从任务而不是功能列表出发。", "evidence": [{ "text": "任务完成率可衡量可用性。", "sourceIds": ["eval-01"] }, { "text": "证据回溯可衡量可信度。", "sourceIds": ["eval-02"] }] },
+      "expected": { "status": "ready_to_create", "nextAction": "edit_outline", "traceability": 1, "outlineRoles": ["creator_judgment", "evidence"], "missingChecklist": ["production_assets"] }
+    },
+    {
+      "case_id": "FB-001", "category": "feedback", "description": "打开项目是弱信号", "events": [{ "type": "project_opened" }], "expectedFeedback": { "topicAffinity": 0, "formatAffinity": 0, "evidenceThreshold": 0.7 }
+    },
+    {
+      "case_id": "FB-002", "category": "feedback", "description": "编辑和单次跳过保持中性", "events": [{ "type": "outline_edited" }, { "type": "project_skipped" }], "expectedFeedback": { "topicAffinity": 0, "formatAffinity": 0, "evidenceThreshold": 0.7 }
+    },
+    {
+      "case_id": "FB-003", "category": "feedback", "description": "制作、导出和发布是强信号", "events": [{ "type": "stage_changed", "payload": { "to": "producing" } }, { "type": "project_exported" }, { "type": "project_published" }], "expectedFeedback": { "topicAffinity": 0.3, "formatAffinity": 0.1, "status": "published", "evidenceThreshold": 0.7 }
+    },
+    {
+      "case_id": "FB-004", "category": "feedback", "description": "第一次放弃不降权", "events": [{ "type": "project_abandoned" }], "expectedFeedback": { "topicAffinity": 0, "formatAffinity": 0, "evidenceThreshold": 0.7 }
+    },
+    {
+      "case_id": "FB-005", "category": "feedback", "description": "重复放弃才小幅降权", "events": [{ "type": "project_abandoned" }, { "type": "project_abandoned" }], "expectedFeedback": { "topicAffinity": -0.1, "formatAffinity": 0, "evidenceThreshold": 0.7 }
+    },
+    {
+      "case_id": "FB-006", "category": "feedback", "description": "撤销事件后状态可重放", "events": [{ "type": "project_abandoned" }, { "type": "project_abandoned", "revert": true }], "expectedFeedback": { "topicAffinity": 0, "formatAffinity": 0, "evidenceThreshold": 0.7, "revertedExcluded": true }
+    },
+    {
+      "case_id": "FB-007", "category": "feedback", "description": "重复补证提升证据阈值", "events": [{ "type": "evidence_added" }, { "type": "evidence_added" }], "expectedFeedback": { "topicAffinity": 0, "formatAffinity": 0, "evidenceThreshold": 0.75 }
+    },
+    {
+      "case_id": "FB-008", "category": "feedback", "description": "阻塞行为记录生产瓶颈", "events": [{ "type": "project_blocked", "payload": { "stage": "visual_assets" } }], "expectedFeedback": { "topicAffinity": 0, "formatAffinity": 0, "status": "blocked", "bottleneck": "visual_assets", "evidenceThreshold": 0.7 }
+    }
+  ],
+  "feedback_project_fixture": { "signal": "复盘 Agent 工作流", "title": "Agent 工作流复盘", "topicKey": "agent workflow", "platform": "wechat", "audience": "AI 产品经理", "format": "article", "coreJudgment": "复杂度留给系统，判断权留给人。", "evidence": [{ "text": "行为反馈应来自自然动作。", "sourceIds": ["fb-01"] }, { "text": "状态更新需要可撤销。", "sourceIds": ["fb-02"] }] }
+}

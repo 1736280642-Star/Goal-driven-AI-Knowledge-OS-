@@ -1,8 +1,9 @@
 import { FormEvent, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { api } from '@/lib/api'
+import { api, toUserFacingError, type UserFacingError } from '@/lib/api'
 import { useApi } from '@/hooks/useApi'
+import { InlineError } from '@/components/feedback/AsyncFeedback'
 
 interface OnboardingStatus {
   profile?: { identity: string; level: string; tech_stack: string[] }
@@ -27,7 +28,7 @@ export function OnboardingView() {
   const [deadline, setDeadline] = useState('')
   const [result, setResult] = useState<OnboardingResult | null>(null)
   const [saving, setSaving] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<UserFacingError | null>(null)
 
   async function submit(event: FormEvent) {
     event.preventDefault()
@@ -41,7 +42,7 @@ export function OnboardingView() {
       setResult(data)
       current.refetch()
     } catch (e) {
-      setError((e as Error).message)
+      setError(toUserFacingError(e, '生成旧版知识计划'))
     } finally {
       setSaving(false)
     }
@@ -49,11 +50,11 @@ export function OnboardingView() {
 
   const status = result ?? current.data
   return (
-    <div className="mx-auto max-w-4xl px-8 py-8">
-      <h1 className="text-lg font-semibold tracking-tight">四问引导</h1>
+    <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+      <h2 className="font-display text-xl font-semibold tracking-tight">旧版四问引导</h2>
       <p className="mt-1 text-sm text-muted-foreground">只需说明当前状态与目标，系统会生成画像、知识缺口和采集计划。</p>
 
-      <form onSubmit={submit} className="mt-7 grid grid-cols-2 gap-5">
+      <form onSubmit={submit} className="mt-7 grid gap-5 sm:grid-cols-2">
         {FIELDS.map((field) => (
           <label key={field.key} className="flex flex-col gap-2 text-sm">
             <span className="font-medium">{field.label}</span>
@@ -69,10 +70,10 @@ export function OnboardingView() {
           <Input type="date" value={deadline} onChange={(e) => setDeadline(e.target.value)} />
         </label>
         <div className="flex items-end">
-          <Button type="submit" disabled={saving}>{saving ? '正在生成…' : '生成我的知识计划'}</Button>
+          <Button type="submit" disabled={saving || !answers.identity?.trim() || !answers.goal?.trim()}>{saving ? '正在生成…' : '生成旧版知识计划'}</Button>
         </div>
       </form>
-      {error && <p className="mt-3 text-sm text-destructive">{error}</p>}
+      {error ? <div className="mt-4"><InlineError error={error} /></div> : null}
 
       {status?.goal && (
         <div className="mt-8 divide-y divide-border rounded-xl border border-border">
@@ -92,7 +93,7 @@ export function OnboardingView() {
           ))}
         </div>
       )}
-    </div>
+    </section>
   )
 }
 

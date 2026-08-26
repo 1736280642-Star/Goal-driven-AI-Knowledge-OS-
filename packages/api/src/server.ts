@@ -15,6 +15,7 @@ import type { SynthesizerService } from '@ai-knowledge-os/synthesizer'
 import type { PreferenceService } from '@ai-knowledge-os/preference'
 import type { ProactiveService } from '@ai-knowledge-os/proactive'
 import type { FeedbackService } from '@ai-knowledge-os/feedback'
+import type { ContentProjectService } from '@ai-knowledge-os/creator'
 import type { Distiller } from '@ai-knowledge-os/distiller'
 import type { EmbeddingProvider } from '@ai-knowledge-os/injector'
 import type { Transcriber } from '@ai-knowledge-os/transcriber'
@@ -31,6 +32,7 @@ export interface ApiContext {
   preference: PreferenceService
   proactive: ProactiveService
   feedback: FeedbackService
+  contentProjects: ContentProjectService
   nodeRepo: NodeRepo
   edgeRepo: EdgeRepo
   l0Repo: L0Repo
@@ -121,6 +123,7 @@ export function startServer(options: { port?: number; dbPath?: string; scheduler
     preference: kernel.preference,
     proactive: kernel.proactive,
     feedback: kernel.feedback,
+    contentProjects: kernel.contentProjects,
     nodeRepo: new NodeRepo(db),
     edgeRepo: new EdgeRepo(db),
     l0Repo: new L0Repo(db),
@@ -148,6 +151,8 @@ export function startServer(options: { port?: number; dbPath?: string; scheduler
           nodes: ctx.nodeRepo.list().length,
           edges: ctx.edgeRepo.list().length,
           collections: ctx.l0Repo.list().length,
+          contentProjects: ctx.contentProjects.list('default').length,
+          activeProjectId: ctx.contentProjects.getActive('default')?.id ?? null,
           capabilities: kernel.capabilities,
         })
       }
@@ -244,6 +249,76 @@ export function startServer(options: { port?: number; dbPath?: string; scheduler
         const body = await readBody(req)
         const r = ctx.feedback.apply({ kind: body.kind, targetType: body.targetType, targetId: body.targetId, note: body.note })
         return send(res, 200, r)
+      }
+      if (key === 'GET /api/content-projects/active') {
+        return send(res, 200, { project: ctx.contentProjects.getActive('default') ?? null })
+      }
+      if (key === 'GET /api/content-projects') {
+        return send(res, 200, {
+          active: ctx.contentProjects.getActive('default') ?? null,
+          items: ctx.contentProjects.list('default'),
+        })
+      }
+      if (key === 'POST /api/content-projects') {
+        const body = await readBody(req)
+        const project = await ctx.contentProjects.createAsync({
+          userId: 'default',
+          signal: String(body.signal ?? ''),
+          title: body.title ? String(body.title) : undefined,
+          topicKey: body.topicKey ? String(body.topicKey) : undefined,
+          routeType: body.routeType,
+          platform: body.platform ? String(body.platform) : undefined,
+          audience: body.audience ? String(body.audience) : undefined,
+          format: body.format ? String(body.format) : undefined,
+          coreJudgment: body.coreJudgment ? String(body.coreJudgment) : undefined,
+          conflicts: Array.isArray(body.conflicts) ? body.conflicts.map(String) : undefined,
+        })
+        return send(res, 201, { project, active: ctx.contentProjects.getActive('default') ?? null })
+      }
+      if (key === 'PUT /api/content-projects') {
+        const body = await readBody(req)
+        const project = ctx.contentProjects.update(String(body.id ?? ''), {
+          title: body.title === undefined ? undefined : String(body.title),
+          platform: body.platform === undefined ? undefined : String(body.platform),
+          audience: body.audience === undefined ? undefined : String(body.audience),
+          format: body.format === undefined ? undefined : String(body.format),
+          coreJudgment: body.coreJudgment === undefined ? undefined : String(body.coreJudgment),
+          outline: Array.isArray(body.outline) ? body.outline : undefined,
+          productionChecklist: Array.isArray(body.productionChecklist) ? body.productionChecklist : undefined,
+          status: body.status,
+          addEvidence: Array.isArray(body.addEvidence) ? body.addEvidence.map((item: any) => ({
+            text: String(item.text ?? ''),
+            sourceIds: Array.isArray(item.sourceIds) ? item.sourceIds.map(String) : [],
+            confidence: item.confidence === undefined ? undefined : Number(item.confidence),
+            status: item.status,
+          })) : undefined,
+          resolveConflicts: body.resolveConflicts === true,
+        })
+        return send(res, 200, { project })
+      }
+      if (key === 'POST /api/content-projects/activity') {
+        const body = await readBody(req)
+        const result = ctx.feedback.recordProjectActivity({
+          userId: 'default',
+          projectId: String(body.projectId ?? ''),
+          type: body.type,
+          payload: body.payload && typeof body.payload === 'object' ? body.payload : {},
+        })
+        const active = result.event.type === 'project_published'
+          ? ctx.contentProjects.activateNext('default')
+          : ctx.contentProjects.getActive('default')
+        return send(res, 200, { ...result, active: active ?? null })
+      }
+      if (key === 'POST /api/content-projects/activity/revert') {
+        const body = await readBody(req)
+        return send(res, 200, { snapshot: ctx.feedback.revertProjectActivity(String(body.eventId ?? '')) })
+      }
+      if (key === 'GET /api/content-projects/snapshot') {
+        return send(res, 200, ctx.feedback.getPersonalizationSnapshot('default'))
+      }
+      if (key === 'GET /api/content-projects/activity') {
+        const projectId = url.searchParams.get('projectId') ?? ''
+        return send(res, 200, { items: ctx.feedback.listProjectActivities(projectId, url.searchParams.get('all') === '1') })
       }
       if (url.pathname.startsWith('/api/')) {
         return send(res, 404, { error: 'not found', path: key })

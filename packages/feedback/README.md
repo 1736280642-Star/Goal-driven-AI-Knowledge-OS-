@@ -10,7 +10,10 @@
 - 收集赞/踩/编辑 → 反哺：采集源、蒸馏规则、检索权重、画像、偏好
 - 反馈仅影响本用户；编辑记忆触发重新蒸馏；数据用于个性化，不用于训练
 
-**对外契约（DSH 工具）**：`feedback(like|dislike|edit)`
+**对外契约**：
+- 旧记忆反馈：`feedback(like|dislike|edit)`；
+- 内容项目行为：`recordProjectActivity(type, projectId, payload)`；
+- 状态审计：`getPersonalizationSnapshot()` / `revertProjectActivity()`。
 
 **关键文件（待建）**
 ```
@@ -24,4 +27,4 @@ src/
 
 **验收**：用户修正后同类问题 Recall@5 提升可观测。
 
-> 边界：feedback 是 P1，MVP 先发布可跳过；它只「调权」，不改动底层数据模型。
+> 边界：单次打开、编辑、跳过不解释为长期偏好；发布、导出、进入制作和重复卡点才产生小幅状态变化。状态从未撤销事件重建，因此可解释、可回放、可撤销，不用于训练模型。

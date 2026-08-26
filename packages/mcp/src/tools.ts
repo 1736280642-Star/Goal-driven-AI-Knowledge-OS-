@@ -24,6 +24,76 @@ export function buildTools(kernel: Kernel): ToolDef[] {
 
   return [
     {
+      name: 'get_active_content_project',
+      description: '读取当前唯一 Active Content Project，包括 Research Pack、制作检查清单和唯一 Next Action。',
+      inputSchema: { type: 'object', properties: {} },
+      handler: () => kernel.contentProjects.getActive('default') ?? { active: false, message: '当前没有进行中的内容项目' },
+    },
+    {
+      name: 'create_content_project',
+      description: '把一个想法或收藏转成 Content Project；已有 Active Project 时自动进入后台队列，避免制造多选负担。',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          signal: { type: 'string' }, title: { type: 'string' }, platform: { type: 'string' },
+          audience: { type: 'string' }, format: { type: 'string' }, core_judgment: { type: 'string' },
+        },
+        required: ['signal'],
+      },
+      handler: (args) => kernel.contentProjects.createAsync({
+        signal: String(args.signal),
+        title: args.title ? String(args.title) : undefined,
+        platform: args.platform ? String(args.platform) : undefined,
+        audience: args.audience ? String(args.audience) : undefined,
+        format: args.format ? String(args.format) : undefined,
+        coreJudgment: args.core_judgment ? String(args.core_judgment) : undefined,
+      }),
+    },
+    {
+      name: 'record_content_activity',
+      description: '记录创作流程中的自然行为并返回可解释状态。弱行为只留痕，强行为才保守更新偏好。',
+      inputSchema: {
+        type: 'object',
+        properties: { project_id: { type: 'string' }, type: { type: 'string' }, payload: { type: 'object' } },
+        required: ['project_id', 'type'],
+      },
+      handler: (args) => kernel.feedback.recordProjectActivity({
+        projectId: String(args.project_id),
+        type: args.type,
+        payload: args.payload ?? {},
+      }),
+    },
+    {
+      name: 'update_content_project',
+      description: '完成当前 Content Project 的下一步：补判断、确认平台/受众、补一条带来源的证据，或确认已处理来源冲突。',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          project_id: { type: 'string' }, platform: { type: 'string' }, audience: { type: 'string' },
+          core_judgment: { type: 'string' }, evidence_text: { type: 'string' }, source_id: { type: 'string' },
+          resolve_conflicts: { type: 'boolean' },
+        },
+        required: ['project_id'],
+      },
+      handler: (args) => kernel.contentProjects.update(String(args.project_id), {
+        platform: args.platform === undefined ? undefined : String(args.platform),
+        audience: args.audience === undefined ? undefined : String(args.audience),
+        coreJudgment: args.core_judgment === undefined ? undefined : String(args.core_judgment),
+        addEvidence: args.evidence_text ? [{
+          text: String(args.evidence_text),
+          sourceIds: args.source_id ? [String(args.source_id)] : [],
+          status: args.source_id ? 'supported' : 'needs_evidence',
+        }] : undefined,
+        resolveConflicts: args.resolve_conflicts === true,
+      }),
+    },
+    {
+      name: 'get_personalization_snapshot',
+      description: '读取由自然行为重放得到的个性化状态及来源事件，便于解释和审计。',
+      inputSchema: { type: 'object', properties: {} },
+      handler: () => kernel.feedback.getPersonalizationSnapshot('default'),
+    },
+    {
       name: 'search_memory',
       description: '混合检索记忆（向量 + BM25），返回 Top-K 相关事实及来源。创作/回答前先查记忆，引用 source_ids 保证可回溯。',
       inputSchema: { type: 'object', properties: { query: { type: 'string' }, k: { type: 'number' } }, required: ['query'] },

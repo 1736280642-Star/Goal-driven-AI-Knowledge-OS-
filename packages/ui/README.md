@@ -1,49 +1,37 @@
-# ui — 认知驾驶舱（Phase 5）
+# ui — KariMind 内容项目工作台
 
-- **阶段**：Phase 5（Step 1 底座已就绪；Step 2 图谱可视化 / Step 3 视觉统一待做）
-- **优先级**：P1
-- **架构**：独立 React 应用（Vite + Tailwind v4 + shadcn/ui），由 DSH Host 插件的 `webServer` 路由服务，数据走 JSON API（复用 12 个后端包）
-- **设计方向**：见 [`docs/phase5-design.md`](../../docs/phase5-design.md)
+KariMind 前端围绕一个核心任务设计：把当前唯一的 Active Content Project 推进到发布。页面默认只突出一个 `Next Action`，证据、核心判断、内容结构和发布状态都围绕它展开。
 
-## 技术栈
+## 当前用户旅程
 
-| 层 | 选型 |
+`想法或链接 → 补充可回查证据 → 写下核心判断 → 确认平台与受众 → 编辑结构 → 准备素材 → 导出并发布`
+
+- 首次创建只要求想法或链接，平台和受众在证据与判断明确后再确认。
+- 事实来源以可点击按钮呈现，可查看来源 ID、摘要和原文链接。
+- 保存动作彼此独立，失败时保留草稿并给出原因与下一步。
+- 桌面端使用项目侧栏；移动端改为顶部栏和抽屉菜单，不保留固定窄侧栏。
+- 图谱、原始偏好、模型配置和旧版引导统一放在“系统调试”，不参与主旅程。
+
+## 技术结构
+
+| 层 | 说明 |
 |----|------|
-| 框架 | React 18 + TypeScript + Vite |
-| 样式 | Tailwind v4（`@tailwindcss/vite`，无 postcss 配置）+ 设计 token（CSS 变量 → `@theme inline`） |
-| 组件 | shadcn/ui（Radix primitives + `cn()` + cva） |
-| 图标 | 统一一家（后续 Step 2/3 接入，优先 Phosphor） |
+| `App.tsx` | 响应式应用外壳、一级/二级导航、开发工具懒加载 |
+| `ProjectWorkspace.tsx` | 当前项目、研究包、编辑草稿和异步动作编排 |
+| `NextActionComposer.tsx` | 根据后端 `next_action.kind` 直接渲染当前操作控件 |
+| `SourceDrawer.tsx` | 来源回查与原文跳转 |
+| `useApi.ts` | 初次加载、陈旧数据和请求失败状态 |
+| `useAsyncAction.ts` | 单个写操作的 pending/success/error 状态 |
 
-## Design Read（dials）
+技术栈为 React 18、TypeScript、Vite、Tailwind v4 和 shadcn 风格基础组件。生产构建会将素材收件箱和系统调试拆成独立 chunk，避免主工作台加载开发工具。
 
-`DENSITY 8 · MOTION 2 · VARIANCE 4` —— cockpit 调性：高密度（1px 分隔线、数字 `font-mono`）、低动效、可预测网格、单一 accent 明暗双模。
-
-## 目录
-
-```
-src/
-├── index.css            # Tailwind v4 + 设计 token（:root/.dark/@theme inline）
-├── main.tsx · App.tsx   # 最小壳（侧栏 + 主面板，应用 token）
-├── lib/utils.ts         # cn()
-└── components/ui/       # shadcn 风格 Button / Card（后续按需加）
-```
-
-## 命令
+## 开发与验证
 
 ```bash
-npm run dev -w @ai-knowledge-os/ui      # 开发
-npm run build -w @ai-knowledge-os/ui    # 构建（产出 dist/）
-npm run typecheck -w @ai-knowledge-os/ui
+npm run dev:ui
+npm run typecheck:ui
+npm run build:ui
+npm run verify:ui-journey
 ```
 
-> **沙箱运行注意**（本会话实测）：
-> 1. 安装需 `npm install --ignore-scripts --cache .npm-cache`——跳过 esbuild 的 postinstall（`node install.js` 会 spawn 子进程，被沙箱 EPERM 拦截）。
-> 2. `vite build` / `vite dev` 需要 esbuild 的 Go 二进制子进程（经管道通信），沙箱 `workspace-write` 模式会 `spawn EPERM`；**在普通终端跑即可**，或在沙箱内以 `danger-full-access` 一次性运行（已验证可产出 `dist/`）。
-> 3. `tsc --noEmit` 类型检查在沙箱内可正常跑。
-
-## 待做（Step 2 / 3）
-
-- **Step 2**：双图谱可视化（`force-graph`/`vis-network`，7 实体 + 6 关系，`graph.queryNeighbors` 点查交互，100 节点 < 2s）。
-- **Step 3**：taste-skill 视觉统一审计（单 accent 锁定、eyebrow 克制、CTA 对比度、明暗双模、`prefers-reduced-motion`）。
-- 接入 DSH Host 插件的 `webServer` 路由 + JSON API。
-- 落地 landing page 画风（用户后续单独定义，与 cockpit 调性分离）。
+`verify:ui-journey` 是静态旅程契约检查，用于防止响应式外壳、Next Action 类型、来源回查、首次创建字段和开发工具分层在后续改动中回退；真实交互仍需配合桌面端与移动端人工冒烟。

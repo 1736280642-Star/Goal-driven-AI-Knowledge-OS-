@@ -4,11 +4,11 @@
 
 ## 结构
 
-| 文件 | 内容 | 运行 |
-|------|------|------|
-| `data/retrieval.json` | 合成语料（20 条事实 × 4 主题）+ 4 条标注查询 | — |
-| `retrieval.cjs` | 检索 Recall@5 / MRR 评测 runner | `npm run eval:retrieval` |
-| `scenarios.cjs` | PRD 三个真实场景端到端评测（创作者/从业者/爱好者） | `npm run eval:scenarios` |
+| 文件                    | 内容                           | 运行                       |
+| --------------------- | ---------------------------- | ------------------------ |
+| `data/retrieval.json` | 合成语料（20 条事实 × 4 主题）+ 4 条标注查询 | —                        |
+| `retrieval.cjs`       | 检索 Recall@5 / MRR 评测 runner  | `npm run eval:retrieval` |
+| `scenarios.cjs`       | PRD 三个真实场景端到端评测（创作者/从业者/爱好者） | `npm run eval:scenarios` |
 
 ## 指标口径
 

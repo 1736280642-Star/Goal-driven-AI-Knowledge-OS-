@@ -1,42 +1,41 @@
 @import "tailwindcss";
 
-/* ===== Fabric 设计系统（参考 design.md，light 为主）===== */
+/* KariMind：Editorial workspace + Swiss grid + AI-native provenance */
 :root {
-  --background: #FFFFFF;
-  --foreground: #0A0A0A;
-  --muted: #F5F5F5;
-  --muted-foreground: #6B7280;
-  --primary: #4F46E5;
+  --background: #F7F8FA;
+  --foreground: #111827;
+  --muted: #EEF0F4;
+  --muted-foreground: #4B5563;
+  --primary: #4338CA;
   --primary-foreground: #FFFFFF;
-  --border: #E5E7EB;
+  --border: #D1D5DB;
   --card: #FFFFFF;
-  --card-foreground: #0A0A0A;
-  --accent: #F3F4F6;             /* 高亮区块 / 细微强调（Fabric 语义） */
+  --card-foreground: #111827;
+  --accent: #EEF0F4;
   --accent-foreground: #111827;
-  --destructive: #DC2626;
-  --success: #16A34A;
-  --warning: #D97706;
+  --destructive: #B91C1C;
+  --success: #15803D;
+  --warning: #A16207;
   --ring: #4F46E5;
   --gradient-brand: linear-gradient(135deg, #4F46E5 0%, #7C3AED 50%, #EC4899 100%);
-  --gradient-subtle: linear-gradient(180deg, #F9FAFB 0%, #F3F4F6 100%);
 }
 
 .dark {
-  --background: #0A0A0A;
-  --foreground: #FAFAFA;
-  --muted: #171717;
-  --muted-foreground: #A1A1AA;
-  --primary: #6366F1;
-  --primary-foreground: #FFFFFF;
-  --border: #262626;
-  --card: #171717;
-  --card-foreground: #FAFAFA;
-  --accent: #1F1F1F;
-  --accent-foreground: #FAFAFA;
-  --destructive: #EF4444;
-  --success: #22C55E;
-  --warning: #F59E0B;
-  --ring: #6366F1;
+  --background: #0D1117;
+  --foreground: #F3F4F6;
+  --muted: #1B2230;
+  --muted-foreground: #B0B8C6;
+  --primary: #A5B4FC;
+  --primary-foreground: #111827;
+  --border: #30394A;
+  --card: #151B25;
+  --card-foreground: #F3F4F6;
+  --accent: #1B2230;
+  --accent-foreground: #F3F4F6;
+  --destructive: #FCA5A5;
+  --success: #86EFAC;
+  --warning: #FDE68A;
+  --ring: #A5B4FC;
 }
 
 @theme inline {
@@ -55,18 +54,75 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-ring: var(--ring);
-  --font-sans: Inter, system-ui, -apple-system, sans-serif;
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+  --font-display: "Aptos Display", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
+html {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
 body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
 }
 
 /* 品牌渐变：只用于 AI 相关点缀（logo 等） */
 .brand-gradient {
   background: var(--gradient-brand);
+}
+
+/* 证据脊柱：把当前动作、事实和引用连接成同一条工作轨迹。 */
+.evidence-spine {
+  position: relative;
+  overflow: hidden;
+}
+
+.evidence-spine::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5px;
+  background: linear-gradient(180deg, var(--primary), color-mix(in srgb, var(--primary) 25%, transparent));
+  content: "";
+}
+
+.evidence-spine [data-spine-marker]::before {
+  position: absolute;
+  top: 3px;
+  left: -27px;
+  width: 11px;
+  height: 11px;
+  border: 3px solid var(--card);
+  border-radius: 999px;
+  background: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+  content: "";
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

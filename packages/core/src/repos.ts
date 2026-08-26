@@ -3,6 +3,7 @@ import { newId, nowIso } from './util';
 import type {
   Goal, EntityNode, EntityEdge, L0Item, L1Fact, SubGoal, Gap, L3Profile,
   CollectionPlan, L2Scene, Asset, CollectionSource, StoredDailyDigest, JobRun, MemoryEmbedding,
+  ContentProject, ContentProjectStatus, ActivityEvent, PersonalizationSnapshot,
 } from './schema';
 
 /**
@@ -21,6 +22,15 @@ const fromJson = (x: string | null | undefined): string[] => {
     return Array.isArray(v) ? v : [];
   } catch {
     return [];
+  }
+};
+
+const fromJsonValue = <T>(x: string | null | undefined, fallback: T): T => {
+  if (!x) return fallback;
+  try {
+    return JSON.parse(x) as T;
+  } catch {
+    return fallback;
   }
 };
 
@@ -441,5 +451,141 @@ export class JobRunRepo {
        ON CONFLICT(job_key) DO UPDATE SET last_run_at = excluded.last_run_at, status = excluded.status, message = excluded.message`,
       run.job_key, run.last_run_at, run.status, run.message,
     );
+  }
+}
+
+export class ContentProjectRepo {
+  constructor(private db: Database) {}
+
+  upsert(project: ContentProject): void {
+    this.db.run(
+      `INSERT INTO content_projects (
+        id, user_id, signal, title, topic_key, status, route_type, platform, audience, format,
+        core_judgment, research_pack, outline, production_checklist, next_action, version,
+        created_at, updated_at, published_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(id) DO UPDATE SET
+        signal = excluded.signal, title = excluded.title, topic_key = excluded.topic_key,
+        status = excluded.status, route_type = excluded.route_type, platform = excluded.platform,
+        audience = excluded.audience, format = excluded.format, core_judgment = excluded.core_judgment,
+        research_pack = excluded.research_pack, outline = excluded.outline,
+        production_checklist = excluded.production_checklist, next_action = excluded.next_action,
+        version = excluded.version, updated_at = excluded.updated_at, published_at = excluded.published_at`,
+      project.id, project.user_id, project.signal, project.title, project.topic_key, project.status,
+      project.route_type, project.platform, project.audience, project.format, project.core_judgment,
+      JSON.stringify(project.research_pack), JSON.stringify(project.outline),
+      JSON.stringify(project.production_checklist), JSON.stringify(project.next_action), project.version,
+      project.created_at, project.updated_at, project.published_at,
+    );
+  }
+
+  get(id: string): ContentProject | undefined {
+    const row = this.db.get<any>('SELECT * FROM content_projects WHERE id = ?', id);
+    return row ? this.hydrate(row) : undefined;
+  }
+
+  list(userId = 'default'): ContentProject[] {
+    return this.db.all<any>('SELECT * FROM content_projects WHERE user_id = ? ORDER BY updated_at DESC', userId)
+      .map((row) => this.hydrate(row));
+  }
+
+  getActive(userId = 'default'): ContentProject | undefined {
+    const row = this.db.get<any>(
+      `SELECT * FROM content_projects
+       WHERE user_id = ? AND status IN ('researching', 'ready_to_create', 'producing', 'blocked')
+       ORDER BY updated_at DESC LIMIT 1`,
+      userId,
+    );
+    return row ? this.hydrate(row) : undefined;
+  }
+
+  listCaptured(userId = 'default'): ContentProject[] {
+    return this.db.all<any>(
+      "SELECT * FROM content_projects WHERE user_id = ? AND status = 'captured' ORDER BY created_at ASC",
+      userId,
+    ).map((row) => this.hydrate(row));
+  }
+
+  updateStatus(id: string, status: ContentProjectStatus, nextAction: ContentProject['next_action'], publishedAt: string | null = null): void {
+    this.db.run(
+      'UPDATE content_projects SET status = ?, next_action = ?, version = version + 1, updated_at = ?, published_at = COALESCE(?, published_at) WHERE id = ?',
+      status, JSON.stringify(nextAction), nowIso(), publishedAt, id,
+    );
+  }
+
+  private hydrate(row: any): ContentProject {
+    return {
+      ...row,
+      research_pack: fromJsonValue(row.research_pack, { claims: [], conflicts: [], missing_evidence: [], source_ids: [] }),
+      outline: fromJsonValue(row.outline, []),
+      production_checklist: fromJsonValue(row.production_checklist, []),
+      next_action: fromJsonValue(row.next_action, { kind: 'wait', label: '等待处理', reason: '' }),
+    } as ContentProject;
+  }
+}
+
+export class ActivityEventRepo {
+  constructor(private db: Database) {}
+
+  append(event: ActivityEvent): void {
+    this.db.run(
+      'INSERT INTO activity_events (id, user_id, project_id, type, payload, created_at, reverted_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
+      event.id, event.user_id, event.project_id, event.type, JSON.stringify(event.payload), event.created_at, event.reverted_at,
+    );
+  }
+
+  get(id: string): ActivityEvent | undefined {
+    const row = this.db.get<any>('SELECT * FROM activity_events WHERE id = ?', id);
+    return row ? this.hydrate(row) : undefined;
+  }
+
+  listByUser(userId = 'default', includeReverted = false): ActivityEvent[] {
+    const sql = includeReverted
+      ? 'SELECT * FROM activity_events WHERE user_id = ? ORDER BY created_at ASC, rowid ASC'
+      : 'SELECT * FROM activity_events WHERE user_id = ? AND reverted_at IS NULL ORDER BY created_at ASC, rowid ASC';
+    return this.db.all<any>(sql, userId).map((row) => this.hydrate(row));
+  }
+
+  listByProject(projectId: string, includeReverted = false): ActivityEvent[] {
+    const sql = includeReverted
+      ? 'SELECT * FROM activity_events WHERE project_id = ? ORDER BY created_at ASC, rowid ASC'
+      : 'SELECT * FROM activity_events WHERE project_id = ? AND reverted_at IS NULL ORDER BY created_at ASC, rowid ASC';
+    return this.db.all<any>(sql, projectId).map((row) => this.hydrate(row));
+  }
+
+  revert(id: string, at = nowIso()): void {
+    this.db.run('UPDATE activity_events SET reverted_at = ? WHERE id = ? AND reverted_at IS NULL', at, id);
+  }
+
+  private hydrate(row: any): ActivityEvent {
+    return { ...row, payload: fromJsonValue(row.payload, {}) } as ActivityEvent;
+  }
+}
+
+export class PersonalizationSnapshotRepo {
+  constructor(private db: Database) {}
+
+  upsert(snapshot: PersonalizationSnapshot): void {
+    this.db.run(
+      `INSERT INTO personalization_snapshots (user_id, version, state, source_event_ids, updated_at)
+       VALUES (?, ?, ?, ?, ?)
+       ON CONFLICT(user_id) DO UPDATE SET version = excluded.version, state = excluded.state,
+         source_event_ids = excluded.source_event_ids, updated_at = excluded.updated_at`,
+      snapshot.user_id, snapshot.version, JSON.stringify(snapshot.state),
+      JSON.stringify(snapshot.source_event_ids), snapshot.updated_at,
+    );
+  }
+
+  get(userId = 'default'): PersonalizationSnapshot | undefined {
+    const row = this.db.get<any>('SELECT * FROM personalization_snapshots WHERE user_id = ?', userId);
+    if (!row) return undefined;
+    return {
+      ...row,
+      state: fromJsonValue(row.state, {
+        topic_affinity: {}, format_affinity: {}, evidence_threshold: 0.7,
+        recent_published_topics: [], production_bottlenecks: {},
+      }),
+      source_event_ids: fromJsonValue(row.source_event_ids, []),
+    } as PersonalizationSnapshot;
   }
 }

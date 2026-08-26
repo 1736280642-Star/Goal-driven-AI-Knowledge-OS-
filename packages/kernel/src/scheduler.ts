@@ -9,6 +9,7 @@ export interface SchedulerOptions {
 export interface SchedulerTickResult {
   rss?: { stored: number; errors: number };
   digest?: { generated: boolean; query: string };
+  project?: { created: boolean; id: string };
 }
 
 function localDateKey(date: Date): string {
@@ -82,9 +83,21 @@ export class KnowledgeScheduler {
       if (activeGoal && current >= target && !this.jobs.get(digestKey)) {
         const query = activeGoal.text;
         await this.kernel.refresh();
+        let project = this.kernel.contentProjects.getActive('default') ?? this.kernel.contentProjects.activateNext('default');
+        let created = false;
+        if (!project) {
+          project = await this.kernel.contentProjects.createAsync({
+            signal: query,
+            title: query,
+            routeType: 'research',
+            platform: String(this.kernel.preference.get('default', 'platforms') ?? ''),
+          });
+          created = true;
+        }
         await this.kernel.proactive.generateDailyAsync(query, 'default', now);
         this.jobs.set({ job_key: digestKey, last_run_at: nowIso(), status: 'success', message: null });
         out.digest = { generated: true, query };
+        out.project = { created, id: project.id };
       }
       return out;
     } finally {
