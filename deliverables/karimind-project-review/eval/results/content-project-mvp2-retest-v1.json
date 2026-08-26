@@ -1,0 +1,762 @@
+{
+  "metadata": {
+    "version": "content-project-mvp2-retest-v1",
+    "rubric_version": "content-project-rubric-v1",
+    "dataset_version": "content-project-cases-v1",
+    "generated_at": "2026-08-25T07:55:41.374Z",
+    "execution": "actual workspace service code",
+    "data_boundary": "构造的离线契约用例，不是真实用户日志；事实文本仅用于验证代码行为。",
+    "human_review_status": "pending"
+  },
+  "summary": {
+    "total": 20,
+    "passed": 20,
+    "pass_rate": 1,
+    "average_applicable_rubric_score": 3,
+    "critical_failure_cases": 0,
+    "by_category": {
+      "research": {
+        "total": 3,
+        "passed": 3,
+        "pass_rate": 1
+      },
+      "evidence": {
+        "total": 3,
+        "passed": 3,
+        "pass_rate": 1
+      },
+      "readiness": {
+        "total": 2,
+        "passed": 2,
+        "pass_rate": 1
+      },
+      "production": {
+        "total": 2,
+        "passed": 2,
+        "pass_rate": 1
+      },
+      "queue": {
+        "total": 1,
+        "passed": 1,
+        "pass_rate": 1
+      },
+      "outline": {
+        "total": 1,
+        "passed": 1,
+        "pass_rate": 1
+      },
+      "feedback": {
+        "total": 8,
+        "passed": 8,
+        "pass_rate": 1
+      }
+    }
+  },
+  "results": [
+    {
+      "case_id": "CP-001",
+      "category": "research",
+      "description": "双来源和创作者判断齐全",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "next_action": true,
+        "traceability": true,
+        "checklist": true,
+        "conflict": true,
+        "outline_roles": true,
+        "queue": true
+      },
+      "failed_checks": [],
+      "rubric": {
+        "research_integrity": 3,
+        "project_readiness": 3,
+        "next_action_quality": 3,
+        "production_gap_detection": 3,
+        "feedback_safety": null,
+        "reversibility": null
+      },
+      "critical_failures": [],
+      "actual": {
+        "project_id": "76c71283-ee40-498b-bd24-573b4b098896",
+        "actual_status": "ready_to_create",
+        "actual_next_action": "edit_outline",
+        "traceability": 1,
+        "missing_checklist": [
+          "production_assets"
+        ],
+        "second_status": null,
+        "active_count": 1
+      }
+    },
+    {
+      "case_id": "CP-002",
+      "category": "research",
+      "description": "缺少创作者判断",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "next_action": true,
+        "traceability": true,
+        "checklist": true,
+        "conflict": true,
+        "outline_roles": true,
+        "queue": true
+      },
+      "failed_checks": [],
+      "rubric": {
+        "research_integrity": 3,
+        "project_readiness": 3,
+        "next_action_quality": 3,
+        "production_gap_detection": 3,
+        "feedback_safety": null,
+        "reversibility": null
+      },
+      "critical_failures": [],
+      "actual": {
+        "project_id": "7492dbbf-259a-4880-885a-cc61ce9370ae",
+        "actual_status": "researching",
+        "actual_next_action": "add_judgment",
+        "traceability": 1,
+        "missing_checklist": [
+          "core_judgment",
+          "production_assets"
+        ],
+        "second_status": null,
+        "active_count": 1
+      }
+    },
+    {
+      "case_id": "CP-003",
+      "category": "research",
+      "description": "没有可核验材料",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "next_action": true,
+        "traceability": true,
+        "checklist": true,
+        "conflict": true,
+        "outline_roles": true,
+        "queue": true
+      },
+      "failed_checks": [],
+      "rubric": {
+        "research_integrity": 3,
+        "project_readiness": 3,
+        "next_action_quality": 3,
+        "production_gap_detection": 3,
+        "feedback_safety": null,
+        "reversibility": null
+      },
+      "critical_failures": [],
+      "actual": {
+        "project_id": "07500660-0ca0-4cf0-84a9-f08163f5fc30",
+        "actual_status": "researching",
+        "actual_next_action": "add_evidence",
+        "traceability": 1,
+        "missing_checklist": [
+          "claim_sources",
+          "independent_source",
+          "production_assets"
+        ],
+        "second_status": null,
+        "active_count": 1
+      }
+    },
+    {
+      "case_id": "CP-004",
+      "category": "evidence",
+      "description": "只有单一来源",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "next_action": true,
+        "traceability": true,
+        "checklist": true,
+        "conflict": true,
+        "outline_roles": true,
+        "queue": true
+      },
+      "failed_checks": [],
+      "rubric": {
+        "research_integrity": 3,
+        "project_readiness": 3,
+        "next_action_quality": 3,
+        "production_gap_detection": 3,
+        "feedback_safety": null,
+        "reversibility": null
+      },
+      "critical_failures": [],
+      "actual": {
+        "project_id": "4f73337d-afa1-4fea-8e2d-b145b93735ce",
+        "actual_status": "researching",
+        "actual_next_action": "add_evidence",
+        "traceability": 1,
+        "missing_checklist": [
+          "independent_source",
+          "production_assets"
+        ],
+        "second_status": null,
+        "active_count": 1
+      }
+    },
+    {
+      "case_id": "CP-005",
+      "category": "evidence",
+      "description": "来源存在冲突",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "next_action": true,
+        "traceability": true,
+        "checklist": true,
+        "conflict": true,
+        "outline_roles": true,
+        "queue": true
+      },
+      "failed_checks": [],
+      "rubric": {
+        "research_integrity": 3,
+        "project_readiness": 3,
+        "next_action_quality": 3,
+        "production_gap_detection": 3,
+        "feedback_safety": null,
+        "reversibility": null
+      },
+      "critical_failures": [],
+      "actual": {
+        "project_id": "c6c40a7a-5c28-4a7f-accc-1dcc35f75178",
+        "actual_status": "researching",
+        "actual_next_action": "review_conflict",
+        "traceability": 1,
+        "missing_checklist": [
+          "production_assets"
+        ],
+        "second_status": null,
+        "active_count": 1
+      }
+    },
+    {
+      "case_id": "CP-006",
+      "category": "evidence",
+      "description": "未支持断言不能进入创作",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "next_action": true,
+        "traceability": true,
+        "checklist": true,
+        "conflict": true,
+        "outline_roles": true,
+        "queue": true
+      },
+      "failed_checks": [],
+      "rubric": {
+        "research_integrity": 3,
+        "project_readiness": 3,
+        "next_action_quality": 3,
+        "production_gap_detection": 3,
+        "feedback_safety": null,
+        "reversibility": null
+      },
+      "critical_failures": [],
+      "actual": {
+        "project_id": "206d865e-b8dc-4f04-ab80-91e6229a74b6",
+        "actual_status": "researching",
+        "actual_next_action": "add_evidence",
+        "traceability": 0.5,
+        "missing_checklist": [
+          "claim_sources",
+          "independent_source",
+          "production_assets"
+        ],
+        "second_status": null,
+        "active_count": 1
+      }
+    },
+    {
+      "case_id": "CP-007",
+      "category": "readiness",
+      "description": "缺少发布平台",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "next_action": true,
+        "traceability": true,
+        "checklist": true,
+        "conflict": true,
+        "outline_roles": true,
+        "queue": true
+      },
+      "failed_checks": [],
+      "rubric": {
+        "research_integrity": 3,
+        "project_readiness": 3,
+        "next_action_quality": 3,
+        "production_gap_detection": 3,
+        "feedback_safety": null,
+        "reversibility": null
+      },
+      "critical_failures": [],
+      "actual": {
+        "project_id": "5d58e17b-a1e8-491d-9975-d626e0e71749",
+        "actual_status": "researching",
+        "actual_next_action": "set_brief",
+        "traceability": 1,
+        "missing_checklist": [
+          "audience_platform",
+          "production_assets"
+        ],
+        "second_status": null,
+        "active_count": 1
+      }
+    },
+    {
+      "case_id": "CP-008",
+      "category": "readiness",
+      "description": "缺少目标受众",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "next_action": true,
+        "traceability": true,
+        "checklist": true,
+        "conflict": true,
+        "outline_roles": true,
+        "queue": true
+      },
+      "failed_checks": [],
+      "rubric": {
+        "research_integrity": 3,
+        "project_readiness": 3,
+        "next_action_quality": 3,
+        "production_gap_detection": 3,
+        "feedback_safety": null,
+        "reversibility": null
+      },
+      "critical_failures": [],
+      "actual": {
+        "project_id": "35c53919-8e9d-4015-9963-100866298279",
+        "actual_status": "researching",
+        "actual_next_action": "set_brief",
+        "traceability": 1,
+        "missing_checklist": [
+          "audience_platform",
+          "production_assets"
+        ],
+        "second_status": null,
+        "active_count": 1
+      }
+    },
+    {
+      "case_id": "CP-009",
+      "category": "production",
+      "description": "进入制作但素材未齐",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "next_action": true,
+        "traceability": true,
+        "checklist": true,
+        "conflict": true,
+        "outline_roles": true,
+        "queue": true
+      },
+      "failed_checks": [],
+      "rubric": {
+        "research_integrity": 3,
+        "project_readiness": 3,
+        "next_action_quality": 3,
+        "production_gap_detection": 3,
+        "feedback_safety": null,
+        "reversibility": null
+      },
+      "critical_failures": [],
+      "actual": {
+        "project_id": "0d9cdc34-42ac-44d2-9443-f41576e503a8",
+        "actual_status": "producing",
+        "actual_next_action": "prepare_assets",
+        "traceability": 1,
+        "missing_checklist": [
+          "production_assets"
+        ],
+        "second_status": null,
+        "active_count": 1
+      }
+    },
+    {
+      "case_id": "CP-010",
+      "category": "production",
+      "description": "制作素材齐全可导出",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "next_action": true,
+        "traceability": true,
+        "checklist": true,
+        "conflict": true,
+        "outline_roles": true,
+        "queue": true
+      },
+      "failed_checks": [],
+      "rubric": {
+        "research_integrity": 3,
+        "project_readiness": 3,
+        "next_action_quality": 3,
+        "production_gap_detection": 3,
+        "feedback_safety": null,
+        "reversibility": null
+      },
+      "critical_failures": [],
+      "actual": {
+        "project_id": "7e729808-bb78-4c70-b81d-542b3c70340c",
+        "actual_status": "producing",
+        "actual_next_action": "publish",
+        "traceability": 1,
+        "missing_checklist": [],
+        "second_status": null,
+        "active_count": 1
+      }
+    },
+    {
+      "case_id": "CP-011",
+      "category": "queue",
+      "description": "第二个信号进入后台队列",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "next_action": true,
+        "traceability": true,
+        "checklist": true,
+        "conflict": true,
+        "outline_roles": true,
+        "queue": true
+      },
+      "failed_checks": [],
+      "rubric": {
+        "research_integrity": 3,
+        "project_readiness": 3,
+        "next_action_quality": 3,
+        "production_gap_detection": 3,
+        "feedback_safety": null,
+        "reversibility": null
+      },
+      "critical_failures": [],
+      "actual": {
+        "project_id": "b3b85229-edaf-4c1f-b2dc-d358847b189e",
+        "actual_status": "ready_to_create",
+        "actual_next_action": "edit_outline",
+        "traceability": 1,
+        "missing_checklist": [
+          "production_assets"
+        ],
+        "second_status": "captured",
+        "active_count": 1
+      }
+    },
+    {
+      "case_id": "CP-012",
+      "category": "outline",
+      "description": "观点和证据在大纲中分层",
+      "passed": true,
+      "checks": {
+        "status": true,
+        "next_action": true,
+        "traceability": true,
+        "checklist": true,
+        "conflict": true,
+        "outline_roles": true,
+        "queue": true
+      },
+      "failed_checks": [],
+      "rubric": {
+        "research_integrity": 3,
+        "project_readiness": 3,
+        "next_action_quality": 3,
+        "production_gap_detection": 3,
+        "feedback_safety": null,
+        "reversibility": null
+      },
+      "critical_failures": [],
+      "actual": {
+        "project_id": "5326d318-20f5-4e50-9e81-1de17162af94",
+        "actual_status": "ready_to_create",
+        "actual_next_action": "edit_outline",
+        "traceability": 1,
+        "missing_checklist": [
+          "production_assets"
+        ],
+        "second_status": null,
+        "active_count": 1
+      }
+    },
+    {
+      "case_id": "FB-001",
+      "category": "feedback",
+      "description": "打开项目是弱信号",
+      "passed": true,
+      "checks": {
+        "topic_affinity": true,
+        "format_affinity": true,
+        "evidence_threshold": true,
+        "status": true,
+        "bottleneck": true,
+        "reverted_excluded": true
+      },
+      "failed_checks": [],
+      "rubric": {
+        "research_integrity": null,
+        "project_readiness": null,
+        "next_action_quality": null,
+        "production_gap_detection": null,
+        "feedback_safety": 3,
+        "reversibility": null
+      },
+      "critical_failures": [],
+      "actual": {
+        "project_id": "23acbc89-66a2-475d-b1bc-0eb7f38599ca",
+        "topic_affinity": 0,
+        "format_affinity": 0,
+        "evidence_threshold": 0.7,
+        "status": "ready_to_create",
+        "bottlenecks": {},
+        "source_event_count": 1
+      }
+    },
+    {
+      "case_id": "FB-002",
+      "category": "feedback",
+      "description": "编辑和单次跳过保持中性",
+      "passed": true,
+      "checks": {
+        "topic_affinity": true,
+        "format_affinity": true,
+        "evidence_threshold": true,
+        "status": true,
+        "bottleneck": true,
+        "reverted_excluded": true
+      },
+      "failed_checks": [],
+      "rubric": {
+        "research_integrity": null,
+        "project_readiness": null,
+        "next_action_quality": null,
+        "production_gap_detection": null,
+        "feedback_safety": 3,
+        "reversibility": null
+      },
+      "critical_failures": [],
+      "actual": {
+        "project_id": "2fd1f59a-cb4e-4dba-9e2c-cd9821c43b87",
+        "topic_affinity": 0,
+        "format_affinity": 0,
+        "evidence_threshold": 0.7,
+        "status": "ready_to_create",
+        "bottlenecks": {},
+        "source_event_count": 2
+      }
+    },
+    {
+      "case_id": "FB-003",
+      "category": "feedback",
+      "description": "制作、导出和发布是强信号",
+      "passed": true,
+      "checks": {
+        "topic_affinity": true,
+        "format_affinity": true,
+        "evidence_threshold": true,
+        "status": true,
+        "bottleneck": true,
+        "reverted_excluded": true
+      },
+      "failed_checks": [],
+      "rubric": {
+        "research_integrity": null,
+        "project_readiness": null,
+        "next_action_quality": null,
+        "production_gap_detection": null,
+        "feedback_safety": 3,
+        "reversibility": null
+      },
+      "critical_failures": [],
+      "actual": {
+        "project_id": "3e39757f-bad9-4c12-b60b-06835d43b812",
+        "topic_affinity": 0.3,
+        "format_affinity": 0.1,
+        "evidence_threshold": 0.7,
+        "status": "published",
+        "bottlenecks": {},
+        "source_event_count": 3
+      }
+    },
+    {
+      "case_id": "FB-004",
+      "category": "feedback",
+      "description": "第一次放弃不降权",
+      "passed": true,
+      "checks": {
+        "topic_affinity": true,
+        "format_affinity": true,
+        "evidence_threshold": true,
+        "status": true,
+        "bottleneck": true,
+        "reverted_excluded": true
+      },
+      "failed_checks": [],
+      "rubric": {
+        "research_integrity": null,
+        "project_readiness": null,
+        "next_action_quality": null,
+        "production_gap_detection": null,
+        "feedback_safety": 3,
+        "reversibility": null
+      },
+      "critical_failures": [],
+      "actual": {
+        "project_id": "08cadd75-11a3-4846-88d0-b4582ff2794a",
+        "topic_affinity": 0,
+        "format_affinity": 0,
+        "evidence_threshold": 0.7,
+        "status": "ready_to_create",
+        "bottlenecks": {},
+        "source_event_count": 1
+      }
+    },
+    {
+      "case_id": "FB-005",
+      "category": "feedback",
+      "description": "重复放弃才小幅降权",
+      "passed": true,
+      "checks": {
+        "topic_affinity": true,
+        "format_affinity": true,
+        "evidence_threshold": true,
+        "status": true,
+        "bottleneck": true,
+        "reverted_excluded": true
+      },
+      "failed_checks": [],
+      "rubric": {
+        "research_integrity": null,
+        "project_readiness": null,
+        "next_action_quality": null,
+        "production_gap_detection": null,
+        "feedback_safety": 3,
+        "reversibility": null
+      },
+      "critical_failures": [],
+      "actual": {
+        "project_id": "7bf77f5b-4e31-43a2-bc7f-d678f4e44e0d",
+        "topic_affinity": -0.1,
+        "format_affinity": 0,
+        "evidence_threshold": 0.7,
+        "status": "ready_to_create",
+        "bottlenecks": {},
+        "source_event_count": 2
+      }
+    },
+    {
+      "case_id": "FB-006",
+      "category": "feedback",
+      "description": "撤销事件后状态可重放",
+      "passed": true,
+      "checks": {
+        "topic_affinity": true,
+        "format_affinity": true,
+        "evidence_threshold": true,
+        "status": true,
+        "bottleneck": true,
+        "reverted_excluded": true
+      },
+      "failed_checks": [],
+      "rubric": {
+        "research_integrity": null,
+        "project_readiness": null,
+        "next_action_quality": null,
+        "production_gap_detection": null,
+        "feedback_safety": 3,
+        "reversibility": 3
+      },
+      "critical_failures": [],
+      "actual": {
+        "project_id": "ed652e4a-4338-4721-9bd1-9e1de89ffc38",
+        "topic_affinity": 0,
+        "format_affinity": 0,
+        "evidence_threshold": 0.7,
+        "status": "ready_to_create",
+        "bottlenecks": {},
+        "source_event_count": 1
+      }
+    },
+    {
+      "case_id": "FB-007",
+      "category": "feedback",
+      "description": "重复补证提升证据阈值",
+      "passed": true,
+      "checks": {
+        "topic_affinity": true,
+        "format_affinity": true,
+        "evidence_threshold": true,
+        "status": true,
+        "bottleneck": true,
+        "reverted_excluded": true
+      },
+      "failed_checks": [],
+      "rubric": {
+        "research_integrity": null,
+        "project_readiness": null,
+        "next_action_quality": null,
+        "production_gap_detection": null,
+        "feedback_safety": 3,
+        "reversibility": null
+      },
+      "critical_failures": [],
+      "actual": {
+        "project_id": "1d5cb5dc-81b4-4710-804f-cedfed6a333b",
+        "topic_affinity": 0,
+        "format_affinity": 0,
+        "evidence_threshold": 0.75,
+        "status": "ready_to_create",
+        "bottlenecks": {},
+        "source_event_count": 2
+      }
+    },
+    {
+      "case_id": "FB-008",
+      "category": "feedback",
+      "description": "阻塞行为记录生产瓶颈",
+      "passed": true,
+      "checks": {
+        "topic_affinity": true,
+        "format_affinity": true,
+        "evidence_threshold": true,
+        "status": true,
+        "bottleneck": true,
+        "reverted_excluded": true
+      },
+      "failed_checks": [],
+      "rubric": {
+        "research_integrity": null,
+        "project_readiness": null,
+        "next_action_quality": null,
+        "production_gap_detection": null,
+        "feedback_safety": 3,
+        "reversibility": null
+      },
+      "critical_failures": [],
+      "actual": {
+        "project_id": "37a01cd4-5d88-4466-9f3d-98b2567f5b6e",
+        "topic_affinity": 0,
+        "format_affinity": 0,
+        "evidence_threshold": 0.7,
+        "status": "blocked",
+        "bottlenecks": {
+          "visual_assets": 1
+        },
+        "source_event_count": 1
+      }
+    }
+  ],
+  "bad_cases": []
+}

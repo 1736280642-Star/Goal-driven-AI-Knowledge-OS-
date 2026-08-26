@@ -14,7 +14,7 @@ import { PreferenceService } from '@ai-knowledge-os/preference'
 import { InjectorService } from '@ai-knowledge-os/injector'
 import { OpenAICompatibleEmbeddingProvider } from '@ai-knowledge-os/injector'
 import type { EmbeddingProvider } from '@ai-knowledge-os/injector'
-import { CreatorService } from '@ai-knowledge-os/creator'
+import { ContentProjectService, CreatorService } from '@ai-knowledge-os/creator'
 import { ProactiveService } from '@ai-knowledge-os/proactive'
 import { FeedbackService } from '@ai-knowledge-os/feedback'
 import { TranscriberService, WhisperTranscriber } from '@ai-knowledge-os/transcriber'
@@ -37,6 +37,7 @@ export interface Kernel {
   preference: PreferenceService
   injector: InjectorService
   creator: CreatorService
+  contentProjects: ContentProjectService
   proactive: ProactiveService
   feedback: FeedbackService
   transcriber?: TranscriberService
@@ -79,6 +80,7 @@ export function createKernel(dbPath: string, opts: { seed?: boolean; distiller?:
     adjustments: (userId) => feedback.memoryAdjustments(userId),
   }, embeddingProvider)
   const creator = new CreatorService(injector, preference)
+  const contentProjects = new ContentProjectService(db, creator)
   const graph = new GraphService(db)
   const synthesizer = new SynthesizerService(db)
   const llmBaseUrl = process.env.DSH_AI_OS_LLM_BASE_URL
@@ -116,6 +118,7 @@ export function createKernel(dbPath: string, opts: { seed?: boolean; distiller?:
     preference,
     injector,
     creator,
+    contentProjects,
     proactive: new ProactiveService(db, injector, creator),
     feedback,
     transcriber,

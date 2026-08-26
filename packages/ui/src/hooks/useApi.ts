@@ -1,13 +1,11 @@
 import { useCallback, useEffect, useState } from 'react'
-import { api } from '@/lib/api'
+import { api, toUserFacingError, type UserFacingError } from '@/lib/api'
 
-/**
- * 拉取 JSON API；未返回时用 fallback（mock）兜底，保证离线也能渲染。
- */
+/** 拉取 JSON API，并显式区分首次加载、陈旧数据和失败状态。 */
 export function useApi<T>(path: string, fallback?: T) {
   const [data, setData] = useState<T | undefined>(fallback)
   const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<UserFacingError | null>(null)
   const [tick, setTick] = useState(0)
 
   useEffect(() => {
@@ -21,7 +19,7 @@ export function useApi<T>(path: string, fallback?: T) {
         }
       })
       .catch((e) => {
-        if (!cancelled) setError((e as Error).message)
+        if (!cancelled) setError(toUserFacingError(e))
       })
       .finally(() => {
         if (!cancelled) setLoading(false)
@@ -33,5 +31,14 @@ export function useApi<T>(path: string, fallback?: T) {
 
   const refetch = useCallback(() => setTick((t) => t + 1), [])
 
-  return { data, loading, error, refetch }
+  const hasData = data !== undefined
+  const status = loading && !hasData
+    ? 'loading'
+    : error && hasData
+      ? 'stale'
+      : error
+        ? 'error'
+        : 'success'
+
+  return { data, loading, error, status, hasData, refetch }
 }

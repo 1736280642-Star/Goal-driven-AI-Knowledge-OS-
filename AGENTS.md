@@ -1,308 +1,82 @@
 # AGENTS.md — KariMind
 
-> **项目定位**：基于 DeepSeek Harness（DSH）的**“主动式知识幕僚”**，为 AI 自媒体创作者、AI 行业从业者与深度爱好者设计。用户只需一次性交代“我是谁、在做什么、想尝试什么、想达成什么”（四问引导），系统便**主动**采集多平台碎片信息、整理成个性化体系化的知识图谱与方法论/SOP/工作流，长期辅助用户的创作、工作、学习、决策与成长。
->
-> **核心假设**：`Agent = Model + Harness`。本项目的价值在于用 Harness 的插件化能力，为 DeepSeek 模型装上“跨平台记忆”“目标图谱”和“主动行动”的双手。
->
-> **详细产品定义见 [PRD.md](./PRD.md)（v1.2 主动式重构）**。
+## 当前权威定位
 
-## 产品核心原则（不可妥协）
+KariMind 是 AI 科技内容创作者的研究与生产工作台：把一个想法或收藏推进成有证据、可直接开工并进入发布的 Content Project。当前权威产品定义见 `PRD.md` v2.0；历史 Phase 文档只作为过程记录，不能覆盖当前定位。
 
-> 任何功能决策都必须通过以下四条原则的检验。与 PRD v1.2 完全对齐。
+## 不可妥协的产品原则
 
-| 原则 | 定义 | 落地含义 |
-|------|------|---------|
-| **1. 主动性** | 模型必须主动，不等用户问 | 主动采集、主动整理、主动服务、主动产出；用户无需“学会提问”也能获得价值 |
-| **2. 记住偏好** | 系统必须记住用户的一切偏好 | 身份、目标、口吻、平台、深度、输出形式、时间节奏，全部持久化并每次服务前调用 |
-| **3. 傻瓜式** | 默认零配置即用 | 四问引导后自动运转；不向普通用户暴露技术细节 |
-| **4. 可自定义** | 但绝不锁死 | 通过 Profile/UI 可调采集源、蒸馏频率、图谱规则、输出格式、画像 |
+1. 前台同时只出现一个 Active Content Project 和一个 Next Action。
+2. 系统承担资料整理、证据边界、流程推进；用户保留观点、事实采用和发布判断。
+3. 事实必须绑定 `source_ids`，冲突与未支持断言必须显式暴露。
+4. 不要求用户填写采用/拒绝/稍后及原因；优先记录自然行为。
+5. 单次弱行为不改变长期偏好；状态必须可解释、可撤销、可重放。
+6. 不为展示技术而扩平台、图谱或 Agent；所有功能服务“从信号到发布”。
 
-> 补充原则（承接自旧版）：**高效、个性化、长期主义、流程简洁**。其中“高效/简洁”是原则 1+3 的结果；“个性化”被原则 2 覆盖；“长期主义”体现在体系化沉淀（目标图谱 + 可执行资产）。
+## 当前主链路
 
+`Capture → ResearchPack → ContentOutline → ReadinessGate → NextAction → Export/Publish → ActivityEvent → PersonalizationSnapshot → NextProject`
 
-## 项目背景与目标
+核心模块：
 
-### 用户与场景
+- `packages/core`：schema、SQLite、Repo。
+- `packages/creator`：ContentProject、Research Pack、Readiness 和 Next Action。
+- `packages/feedback`：自然行为、个性化快照和撤销重放。
+- `packages/kernel`：服务编排与调度。
+- `packages/api` / `packages/mcp` / `packages/ui`：用户和 Agent 触点。
+- 采集、蒸馏、图谱、检索作为后台能力继续复用。
 
-**目标用户**（三层画像）——用户只回答四个问题（基本身份 / 正在做的事 / 想尝试的事 / 想达成的目标），系统据此自动生成画像、目标图谱与采集计划：
+## 工作规则
 
-| 用户层 | 典型画像 | 四问示例 | 核心诉求 |
-|--------|---------|---------|---------|
-| **AI 自媒体创作者** | 公众号/小红书/B站博主，日更 AI 内容 | 我是博主 / 日更公众号 / 想做 YouTube / 3 个月成细分头部 | 零输入追热点、系统主动推送素材与大纲 |
-| **AI 行业从业者** | AI 产品经理/算法工程师/研究员 | 我是 PM / 在做 RAG / 想试 Agent / 半年落地项目 | 主动把收藏沉淀成可执行 SOP 与实践计划 |
-| **AI 深度爱好者** | 转行者/在校生/狂热学习者 | 我在转行 / 学大模型 / 想做 demo / 系统掌握 AGI 安全 | 系统主动规划学习路径、补齐知识缺口 |
+1. 修改功能前先说明核心问题、用户目标、最简路径和负面影响。
+2. 用户体验优先于架构完整；内部承载复杂逻辑，用户触点保持简单。
+3. 需求无验收标准时先补契约和 case，再实现。
+4. 重复三次以上的固定流程沉淀为脚本、模板、Skill 或 SOP。
+5. 重要产品决策写入 `.agents/notes/YYYY-MM-DD-topic.md`。
+6. 不擅自扩展范围、删除无关文件或覆盖用户改动。
+7. 不读取、打印、写入或上传密钥、Token、隐私数据和敏感配置。
+8. 公开结果严格区分构造用例、自动评测、人工复核和真实用户数据。
 
-**核心痛点**：
-- **工具要人喂**：现有工具（Notion/ima/Get笔记）都要求用户持续手动喂养和整理，用户坚持不下来
-- **信息过载与平台割裂**：每天刷 10+ 平台、收藏 50+ 条，从未系统回顾
-- **信息孤岛**：同一话题在多平台有讨论，但从未被关联
-- **知与行的鸿沟**：收藏了教程但从未落地实践
-- **认知难以沉淀**：看了无数内容，没形成自己的知识体系、方法论和观点
+## 质量门槛
 
-**产品价值定位**：**“你的 AI 领域主动式认知引擎”**——用户交代一次目标，系统主动替他采集、整理、服务、产出。
+### MVP1
 
+- 事实来源可回溯。
+- 未支持断言、单一来源、冲突、缺判断、缺平台或缺受众不能进入 `ready_to_create`。
+- 同一用户最多一个 Active Project。
+- Next Action 唯一且指向当前第一个缺口。
 
-## 架构设计
+### MVP2
 
-### 核心交互范式：“设定一次 → 系统为你工作”
+- 打开、编辑和单次跳过保持中性。
+- 强行为只做有上限的小幅更新。
+- 重复负信号才降权。
+- 快照保留来源事件；撤销后确定性重放。
 
-```
-四问引导(身份/在做/想尝试/目标)  ← 用户唯一一次主动输入，≤ 5 分钟
-        ↓
-系统自动生成: 个人画像 + 目标图谱 + 信息采集计划 + 成长路线
-        ↓
-持续主动循环(系统自动运转):
-  主动采集 → 主动整理(蒸馏+图谱+资产合成) → 主动服务(摘要/提醒/素材/建议)
-      ↑                                          ↓
-      └────────── 反馈闭环(记住偏好) ◄───────────┘
-```
+### 评测
 
-### 能力接缝（Capability Seam）
+- runner 直接执行真实服务代码。
+- 修改规则后保留 baseline，用同一数据集产生新版本复测。
+- 自动化通过率不能写成用户满意度、选题准确率或业务增长。
+- 生成报告只能由 runner 写入 `deliverables/karimind-project-review/eval/results/`。
 
-本项目复用 DSH 的以下能力接缝（**Phase 0 必须逐项对官方文档验证，未验证前不进入架构承诺**）：
+## 验证顺序
 
-| DSH 能力 | 插件用法 | 验证状态 |
-|---------|---------|---------|
-| 工具注册表（`ctx.tools`） | 注册 `collect`、`search_memory`、`query_graph`、`synthesize`、`proactive_digest` 等工具 | 待验证 |
-| 存储域（`ctx.storageDomain`） | SQLite + 向量库（Chroma/LanceDB）存储记忆、目标图谱、实体图谱、偏好 | 待验证 |
-| 系统提示注入（`ctx.systemPrompt.section()`） | 注入画像、偏好、相关记忆、目标上下文 | 待验证 |
-| 前置事件（`ctx.on('agent/pre-step')`） | 每轮对话前自动注入相关记忆 + 图谱邻居 | 待验证 |
-| 调度器（`ctx.scheduler`） | 主动采集、夜间蒸馏、早晨主动服务的定时任务 | 待验证 |
-| Web UI Slot | 四问引导页、认知驾驶舱、主动服务看板挂载 | 待验证 |
-
-> 若某项接缝在 DSH 中不存在，以官方等价能力替代（如 Tool 定义、外部 cron），并同步修正架构。
-
-### 数据流
-
-```
-四问引导 → 个人画像 + 目标图谱 + 采集计划（用户零参与生成）
-    ↓
-主动采集（关注源 + 话题监控，进阶可开全网搜索）+ 手动收藏（补充）
-    ↓
-内容清洗 / 视频转录 → 存入 L0（附“与你目标的关联度”标签）
-    ↓
-夜间蒸馏（凌晨2点，证据门控: source + 置信度）
-    ↓
-L0 原始 → L1 原子事实 → L2 场景整合 → L3 画像（周更新）
-    ↓
-目标图谱 + 实体关系图谱（实体-关系-属性，跨源合并）
-    ↓
-资产合成器：方法论 / SOP / 工作流（围绕用户目标组织）
-    ↓
-早晨主动服务：今日定制摘要 / 目标相关热点 / SOP 提醒 / 素材+大纲 / 知识缺口
-    ↓
-用户反馈（赞/踩/编辑）→ 反哺采集源、蒸馏、检索、画像、偏好（闭环）
+```bash
+npm run build
+npm run verify:mvp1
+npm run verify:mvp2
+npm run eval:content-project
+npm run check
 ```
 
-### 图谱设计（核心创新：双图谱）
+涉及 UI 时额外运行 `npm run typecheck:ui` 和 `npm run build:ui`，并做人工冒烟。涉及 Collector 时验证真实页面、相关性过滤和平台合规。
 
-不再仅仅是“记忆召回”，而是构建**目标图谱 + 实体关系图谱**双层网络：
+## 任务交付格式
 
-```
-【目标图谱】目标 → 子目标 → 知识领域 → 知识缺口
-    例：成为细分头部博主 → 追热点/出脚本 → 多模态/Agent 动态 → 缺“视频脚本方法”
+完成时固定说明：
 
-【实体关系图谱】
-  实体类型： 人物、产品、机构、论文、概念、事件、工具
-  关系类型： related_to, competes_with, built_on, cites, founded_by, discussed_in
-
-  示例图谱：
-  GPT-4o --[competes_with]--> Claude 3.5
-  GPT-4o --[built_on]--> Transformer
-  “多模态” --[discussed_in]--> [多篇收藏文章]
-  “搭建 RAG 系统” --[related_to]--> [某 YouTube 教程]
-
-  关键规则：跨源实体自动合并；每节点/边挂 source_ids 可回溯；置信度低于阈值不入库
-```
-
-
-## 插件清单
-
-### 核心插件（需自研）
-
-| 插件名 | 功能 | 优先级 |
-|--------|------|--------|
-| `onboarding` | 四问引导 → 个人画像 + 目标图谱 + 采集计划 + 成长路线 | P0 |
-| `collector-multiplatform` | 主动采集引擎：关注源 + 话题监控（进阶：全网搜索）+ 手动收藏兜底 | P0 |
-| `transcriber` | 视频自动转录（YouTube/抖音），结合 Whisper/ASR | P0 |
-| `distiller-ai` | AI 内容蒸馏器（L0→L3），含**证据门控**（source + 置信度） | P0 |
-| `knowledge-graph` | 目标图谱 + 实体关系图谱，实体抽取 + 关系推理 + 跨源合并 | P0 |
-| `synthesizer` | 资产合成器：从知识合成**方法论 / SOP / 工作流** | P0 |
-| `proactive-service` | 主动服务引擎：每日定制摘要、目标相关热点、SOP 提醒、素材+大纲 | P0 |
-| `preference-memory` | 偏好记忆：口吻/平台/深度/输出形式/推送时间/频率，显式可编辑 | P0 |
-| `injector` | 记忆检索与注入：每轮对话前检索 Top-5 + 图谱邻居 + 画像 + 偏好 | P0 |
-| `feedback-loop` | 反馈闭环：赞/踩/编辑反哺采集、蒸馏、检索、画像 | P1 |
-| `cognitive-dashboard` | Web 驾驶舱：目标/实体图谱可视化、记忆与偏好管理、主动服务看板 | P1 |
-
-### 复用社区插件
-
-| 插件名 | 用途 | 来源 |
-|--------|------|------|
-| `dsh-layered-memory` | 分层蒸馏引擎参考实现 | npm |
-| `dsh-browser-automation` | 网页内容自动抓取 | npm |
-| `dsh-mcp` / MCP 适配器 | 视频转录、搜索等 MCP 工具接入 | npm |
-| `dsh-memory-vault` | 记忆管理 Web UI 参考 | npm |
-
-
-## 开发规范
-
-### 代码组织
-
-```
-packages/
-├── onboarding/            # 四问引导与画像
-│   └── src/
-│       ├── intake.ts      # 四问引导流程
-│       ├── profile.ts     # 个人画像生成
-│       └── goal-graph.ts  # 目标图谱 + 采集计划生成
-├── collector/             # 主动采集
-│   ├── src/
-│   │   ├── source.ts      # 关注源管理（公众号/X/YouTube/小红书/抖音）
-│   │   ├── topic-monitor.ts # 话题监控
-│   │   ├── full-search.ts # 全网搜索（进阶开关）
-│   │   └── relevance.ts   # 目标相关度标注
-│   └── package.json
-├── transcriber/           # 视频转录
-│   └── src/
-│       └── whisper.ts     # 转录 + OCR
-├── memory/                # 记忆与蒸馏核心
-│   ├── src/
-│   │   ├── storage.ts     # SQLite + 向量库
-│   │   ├── distiller.ts   # 蒸馏（含证据门控）
-│   │   ├── graph.ts       # 实体关系图谱
-│   │   └── goal.ts        # 目标图谱
-│   └── package.json
-├── synthesizer/           # 资产合成器
-│   └── src/
-│       └── asset.ts       # 方法论 / SOP / 工作流合成
-├── proactive/             # 主动服务引擎
-│   └── src/
-│       ├── digest.ts      # 每日定制摘要
-│       └── notify.ts      # 推送/提醒/建议
-├── preference/            # 偏好记忆
-│   └── src/
-│       └── preference.ts
-├── injector/              # 检索注入
-│   └── src/
-│       └── injector.ts
-└── ui/                    # 认知驾驶舱
-    └── src/
-        ├── onboarding.tsx # 四问引导页
-        ├── dashboard.tsx  # 双图谱可视化
-        └── proactive.tsx  # 主动服务看板
-```
-
-### 配置示例
-
-```yaml
-# ~/.dsh/profiles/web/cordis.patch.yml
-- insert:
-  - id: ai-knowledge-os
-    name: 'dsh-ai-knowledge-os-plugin'
-    config:
-      onboarding:
-        mode: guided            # guided(四问) | manual | skip
-      collector:
-        sources: [wechat, x, youtube]
-        topics: []              # 由四问引导自动生成
-        fullWebSearch: false    # 全网搜索进阶开关（默认关）
-        schedule: '0 * * * *'   # 每小时采集
-      storage:
-        path: '~/.dsh-ai-os/memory.db'
-        vectorPath: '~/.dsh-ai-os/vectors'
-      distiller:
-        schedule: '0 2 * * *'   # 每日凌晨2点蒸馏
-        maxTokens: 8000
-        evidenceGate:
-          minConfidence: 0.7    # 证据门控阈值
-      graph:
-        maxNeighbors: 5
-        relationTypes: [related_to, competes_with, built_on, cites, founded_by, discussed_in]
-      synthesizer:
-        assetTypes: [methodology, sop, workflow]
-      proactive:
-        digestTime: '08:00'     # 每日摘要推送时间
-        pushFrequency: daily    # 推送频率
-      preference:
-        tone: auto              # 口吻偏好
-        platforms: [x, youtube] # 平台偏好
-      injector:
-        topK: 5                 # 每轮注入 Top-5 相关记忆
-        includeNeighbors: true  # 是否包含图谱邻居
-```
-
-
-## 质量标准
-
-### 评测指标
-
-| 模块 | 指标 | 目标值 | 评测方法 |
-|------|------|--------|---------|
-| 引导与画像 | 四问引导完成率 / 目标图谱相关性 | > 90% / > 80% | 引导流分析 / 人工抽检 |
-| 主动采集 | 采集成功率（按平台） | 公众号 > 90%，小红书 > 85%，X > 90%，YouTube > 95% | 每平台 20 条内容测试 |
-| 视频转录 | 转录准确率（WER） | < 15% | 标准测试集（含中英文混合） |
-| 知识蒸馏 | 观点提取准确率 / 事实可回溯率 | > 80% / ≥ 95% | 人工评估 + 自动化回溯检查 |
-| 知识图谱 | 关系推理准确率 / 跨源合并准确率 | > 75% / > 85% | 人工评估 |
-| 资产合成 | SOP 可执行率 | > 70% | 人工评估：能否直接上手执行 |
-| 主动服务 | 推送相关性(Precision@5) / 采纳率 / 打扰率 | > 80% / > 60% / < 20% | 用户赞踩标注 + 行为埋点 |
-| 记忆检索 | Recall@5 | > 80% | 50 条评测集自动化测试 |
-| 端到端 | 任务完成率（创作/学习/决策） | > 85% | 真实场景用例测试 |
-
-### 评测集结构
-
-- **基础用例（20 条）**：内容采集 → 蒸馏（证据门控） → 图谱关联
-- **跨平台关联用例（15 条）**：同话题多平台内容 → 跨平台关联 → 实体合并
-- **资产合成用例（10 条）**：多来源内容 → 合成方法论/SOP/工作流 → 验证可执行性
-- **真实场景用例（15 条）**：
-  - 场景 A（创作者）：“基于本周采集，生成一篇 ChatGPT-5 传闻的公众号推文大纲”
-  - 场景 B（从业者）：“基于我关注的内容，自动整理一份 RAG 到 Agent 的实践 SOP”
-  - 场景 C（爱好者）：“帮我梳理 AGI 安全领域的关键人物、组织和论文，并规划学习路径”
-
-### 北极星指标
-
-> **“每周有效知识输出次数”**——用户通过系统完成的创作产出（推文/视频脚本/项目计划/学习总结/SOP）次数。埋点事件：`creation.user.accepted` + `creation.manual.completed` + `synthesis.asset.created`。
-
-
-## 关键产品决策记录
-
-以下决策记录在 `.agents/notes/` 中，供回溯：
-
-| 日期 | 决策 | 理由 |
-|------|------|------|
-| 2026-08-20 | 产品范式定为**“主动式”**：用户四问引导后零喂养，系统主动采集/整理/服务 | 解决“工具要人喂”的核心痛点，构成与 ima/Get笔记 的根本差异 |
-| 2026-08-20 | 四问引导（身份/在做/想尝试/目标）作为唯一必要输入，全部可跳过 | 对齐“傻瓜式”原则，降低使用门槛 |
-| 2026-08-20 | 主动采集默认 = 关注源 + 话题监控，全网搜索为进阶开关 | 平衡主动性与隐私/成本，个人数据本地存储、采集仅拉公开源 |
-| 2026-08-20 | 引入**证据门控**：蒸馏事实/实体/关系必须挂 source + 置信度阈值 | 防止 LLM 蒸馏幻觉污染知识库 |
-| 2026-08-20 | 输出升级为**可执行资产**（方法论/SOP/工作流） | 对齐“知与行鸿沟”，从信息到行动 |
-| 2026-08-20 | 图谱采用**双图谱**：目标图谱 + 实体关系图谱 | 知识围绕用户目标组织，而非无序沉淀 |
-| 2026-08-20 | 图谱关系限定 6 种核心类型，不追求全关系 | 降低模型推理成本，提升准确率 |
-| 2026-08-20 | 主动推送遵循“**相关性优先于数量**”，宁可少推不可打扰 | 主动式产品的生命线是相关性，打扰率必须 < 20% |
-| 2026-08-20 | MVP 知识图谱仅支持“点查”不支持“路径推理” | 路径推理复杂度高，放到迭代 2.0 |
-| 2026-08-20 | 优先支持 YouTube 和 X，再扩展国内平台 | 英文 AI 圈信息密度更高，先抓源头 |
-
-
-## 相关文档
-
-- [PRD.md](./PRD.md) — 产品需求文档（v1.2 主动式重构），本文件的权威产品定义来源
-- [DSH 架构文档](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md) — 理解 DSH 的 Cordis 内核与插件机制
-- [DSH 文档规范](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/AGENTS.md) — 本项目文档遵循的规范
-- [dsh-layered-memory 源码](https://github.com/JunNanLYS/dsh-layered-memory) — 分层蒸馏记忆的参考实现
-- [知识图谱构建最佳实践](https://neo4j.com/blog/knowledge-graph-llm/) — 图谱+LLM 设计参考
-- [DSH 插件开发教程](https://github.com/zoahdev/deepseek-harness-handbook) — 从零到一的完整教程
-
-
-## 快速开始（给 Agent 的指令）
-
-当你需要在本项目中工作时，请按以下顺序执行：
-
-1. **理解背景**：先完整阅读 [PRD.md](./PRD.md)（尤其 §1.3 核心原则、§1.4 交互范式）和本文件“产品核心原则”，注意三条用户画像的差异
-2. **遵守原则**：任何功能设计与实现都要通过“主动性 / 记住偏好 / 傻瓜式 / 可自定义”四条原则的检验
-3. **定位修改点**：确认要修改的插件属于哪个模块（onboarding / collector / transcriber / distiller / knowledge-graph / synthesizer / proactive-service / preference-memory / injector / feedback-loop / ui）
-4. **查阅规范**：参考“开发规范”和“质量标准”，确保修改符合指标要求（尤其证据门控与主动推送相关性）
-5. **记录决策**：重要决策写入 `.agents/notes/YYYY-MM-DD-topic.md`
-6. **验证修改**：运行 `dsh plugin --profile web add .` 本地安装，执行评测集验证
-7. **跨平台测试**：涉及 Collector 修改时，需在对应平台的真实页面/视频上测试；涉及主动采集需验证相关性过滤与合规
-
----
-
-> **版本**：2.1.0 | **最后更新**：2026-08-24 | **维护者**：Kari | **状态**：可运行原型 | **对齐 PRD**：v1.2（主动式重构）
+1. 结论。
+2. 修改明细及实现逻辑、底层原因、用户影响。
+3. 验证结果。
+4. 风险与下一步建议。

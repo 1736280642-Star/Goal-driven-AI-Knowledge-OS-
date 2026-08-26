@@ -163,11 +163,51 @@ CREATE TABLE IF NOT EXISTS job_runs (
   status TEXT NOT NULL,
   message TEXT
 );
+CREATE TABLE IF NOT EXISTS content_projects (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL DEFAULT 'default',
+  signal TEXT NOT NULL,
+  title TEXT NOT NULL,
+  topic_key TEXT NOT NULL,
+  status TEXT NOT NULL,
+  route_type TEXT NOT NULL DEFAULT 'research',
+  platform TEXT NOT NULL DEFAULT '',
+  audience TEXT NOT NULL DEFAULT '',
+  format TEXT NOT NULL DEFAULT 'article',
+  core_judgment TEXT NOT NULL DEFAULT '',
+  research_pack TEXT NOT NULL DEFAULT '{}',
+  outline TEXT NOT NULL DEFAULT '[]',
+  production_checklist TEXT NOT NULL DEFAULT '[]',
+  next_action TEXT NOT NULL DEFAULT '{}',
+  version INTEGER NOT NULL DEFAULT 1,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  published_at TEXT
+);
+CREATE TABLE IF NOT EXISTS activity_events (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL DEFAULT 'default',
+  project_id TEXT NOT NULL,
+  type TEXT NOT NULL,
+  payload TEXT NOT NULL DEFAULT '{}',
+  created_at TEXT NOT NULL,
+  reverted_at TEXT
+);
+CREATE TABLE IF NOT EXISTS personalization_snapshots (
+  user_id TEXT PRIMARY KEY,
+  version INTEGER NOT NULL DEFAULT 1,
+  state TEXT NOT NULL DEFAULT '{}',
+  source_event_ids TEXT NOT NULL DEFAULT '[]',
+  updated_at TEXT NOT NULL
+);
 CREATE INDEX IF NOT EXISTS idx_l0_collected_at ON l0_items(collected_at);
 CREATE INDEX IF NOT EXISTS idx_l0_distilled_at ON l0_items(distilled_at);
 CREATE INDEX IF NOT EXISTS idx_l1_l0_id ON l1_facts(l0_id);
 CREATE INDEX IF NOT EXISTS idx_embeddings_model ON memory_embeddings(provider, model);
 CREATE INDEX IF NOT EXISTS idx_sources_enabled ON collection_sources(user_id, enabled);
+CREATE INDEX IF NOT EXISTS idx_content_projects_user_status ON content_projects(user_id, status, updated_at);
+CREATE INDEX IF NOT EXISTS idx_activity_events_project ON activity_events(project_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_activity_events_user ON activity_events(user_id, created_at);
 `;
 
 export class Database {

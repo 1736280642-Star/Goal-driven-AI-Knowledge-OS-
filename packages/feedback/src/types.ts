@@ -1,5 +1,7 @@
 export type FeedbackKind = 'like' | 'dislike' | 'edit';
-export type FeedbackTargetType = 'memory' | 'push' | 'asset';
+import type { ActivityEvent, ActivityEventType, PersonalizationSnapshot } from '@ai-knowledge-os/core';
+
+export type FeedbackTargetType = 'memory' | 'push' | 'asset' | 'content_project';
 
 export interface FeedbackInput {
   userId?: string;
@@ -14,4 +16,17 @@ export interface ApplyResult {
   edited?: boolean;
   reopenedForDistill?: boolean;
   adjustedWeights?: { vector: number; bm25: number };
+}
+
+export interface ProjectActivityInput {
+  userId?: string;
+  projectId: string;
+  type: ActivityEventType;
+  payload?: Record<string, unknown>;
+  createdAt?: string;
+}
+
+export interface ProjectActivityResult {
+  event: ActivityEvent;
+  snapshot: PersonalizationSnapshot;
 }

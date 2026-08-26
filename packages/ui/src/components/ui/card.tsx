@@ -1,10 +1,10 @@
 import * as React from 'react'
 import { cn } from '@/lib/utils'
 
-/** Fabric 规范：白底 + 1px 边框 + medium 半径，hover 阴影从无抬升到 medium。 */
+/** 静态内容表面不使用 hover 阴影，避免制造可点击错觉。 */
 const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn('rounded-lg border bg-card text-card-foreground transition-shadow hover:shadow-md', className)} {...props} />
+    <div ref={ref} className={cn('rounded-2xl border border-border bg-card text-card-foreground', className)} {...props} />
   ),
 )
 Card.displayName = 'Card'
@@ -16,9 +16,9 @@ const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDiv
 )
 CardHeader.displayName = 'CardHeader'
 
-const CardTitle = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+const CardTitle = React.forwardRef<HTMLHeadingElement, React.HTMLAttributes<HTMLHeadingElement>>(
   ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn('font-semibold leading-none tracking-tight', className)} {...props} />
+    <h2 ref={ref} className={cn('font-display text-lg font-semibold leading-tight tracking-tight', className)} {...props} />
   ),
 )
 CardTitle.displayName = 'CardTitle'
